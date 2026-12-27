@@ -1,6 +1,6 @@
 # FORMA
 
-PWA de entrenamiento personalizado para superadmin, entrenador y cliente. El repositorio está en F0a. Solo contiene documentación y referencias. El entorno ejecutable empieza en F0b tras aprobación.
+FORMA será una PWA de entrenamiento personalizado para superadmin, entrenador y cliente. En F0a este repositorio público contiene únicamente documentación y convenciones de trabajo. Los tres originales y su manifiesto SHA-256 permanecen exclusivamente en el equipo local, fuera de Git. El entorno ejecutable queda pendiente de aprobación de F0b.
 
 - [Estado y plan](docs/PROJECT_STATUS.md)
 - [Arquitectura](docs/ARCHITECTURE.md) y [modelo](docs/DATA_MODEL.md)
@@ -9,4 +9,4 @@ PWA de entrenamiento personalizado para superadmin, entrenador y cliente. El rep
 - [Seguridad](docs/SECURITY.md), [operación](docs/OPERATIONS.md) y [verificación](docs/TESTING.md)
 - [Contribución](CONTRIBUTING.md) y [cambios](CHANGELOG.md)
 
-Los originales y SHA256SUMS son privados y solo existen localmente en docs/references/. Este directorio está excluido de Git. Para abrir la demo en PowerShell ejecuta `Start-Process -FilePath '.\docs\references\FORMA · Prototipo final.html'`. Los accesos de demostración y la fecha fija solo pertenecen al prototipo.
+Una clonación pública no incluye el prototipo. Si dispones de las fuentes locales en `docs/references/`, consulta [cómo comprobar su integridad](docs/TESTING.md). Los accesos de demostración y la fecha fija solo pertenecen al prototipo.

@@ -1,6 +1,6 @@
-# Estado · F0a en revisión
+# Estado · F0a aprobada con ajustes de cierre
 
-Autorizada exclusivamente F0a. Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-foundations. Originales y manifiesto locales excluidos de Git. ADR 0001–0004 aceptados como diseño. Sin implementación de BR, migraciones, API ni CI. Ver [decisiones pendientes](OPEN_QUESTIONS.md).
+Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-foundations y PR #1 en borrador. Verificados tres SHA-256 locales, exclusión del manifiesto y originales en el historial público accesible de ambas ramas y referencias del PR, sin etiquetas. Matriz de 33 reglas y 48 pantallas comprobada. ADR 0001–0004 aceptados como diseño. Sin implementación de BR, migraciones, API ni CI. Ver [decisiones pendientes](OPEN_QUESTIONS.md).
 
 | Subfase y commit previsto | Alcance | Aceptación y pruebas | Documentación |
 |---|---|---|---|
@@ -10,6 +10,6 @@ Autorizada exclusivamente F0a. Repositorio público mylza2002/forma-app, main pr
 | F0d · feat(api) | REST y tipos | Validar esquema, documentación y generación TS | API |
 | F0e · feat(web) | React y PWA | Compilar, probar renderizado, accesibilidad y caché | FRONTEND |
 | F0f · chore(security) | Seguridad y observabilidad | Verificar redacción de datos y configuración por ambiente | SECURITY |
-| F0g · ci | Integración y cierre | CI verde, siete servicios saludables, instalación medida, OpenAPI y cobertura | TESTING, OPERATIONS y cierre |
+| F0g · ci | Integración y cierre | [Bloqueo automatizado previo al push](SECURITY.md) de referencias privadas, secretos y archivos sensibles, CI verde, siete servicios saludables, instalación inferior a 15 min, OpenAPI y cobertura | TESTING, OPERATIONS y cierre |
 
-Próximo paso autorizado tras entrega: esperar revisión. F0b bloqueada hasta aprobación expresa y entrega de configuración de finanzas para comparar antes de copiar, o autorización posterior de diseño independiente. Cada fila requiere aprobación separada. F1 exige cierre formal de F0.
+Configuración técnica externa revisada en modo lectura para la comparación solicitada. Autorizada solo la preparación del diseño de F0b. Esperar aprobación expresa antes de implementar Docker. Las comprobaciones de aplicaciones se reparten entre F0c, F0d y F0e. Verificación integral en F0g. Cada fila requiere aprobación separada. F1 exige cierre formal de F0.

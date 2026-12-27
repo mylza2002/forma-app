@@ -1,5 +1,15 @@
 # Controles requeridos · pendientes de implementación
 
+## Repositorio público
+
+Cualquier persona puede leer, clonar y redistribuir técnicamente el contenido publicado, incluidos el historial, los metadatos de autor y los cambios en PR en borrador. Tratar comentarios, logs y artefactos de CI como públicos. Las copias externas pueden sobrevivir a una retirada. Mantener la visibilidad actual salvo autorización expresa del responsable.
+
+No adjuntar originales, manifiestos privados, capturas con datos reales, archivos de entorno, volcados, claves ni configuraciones ajenas. Revisar el índice y todos los commits salientes, incluidos archivos después eliminados. Si hay una exposición, detener la publicación, avisar por canal privado, revocar o rotar secretos comprometidos y coordinar la retirada. No reescribir historial sin permiso.
+
+### Criterio obligatorio de F0g
+
+Instalar y probar un control local pre-push que bloquee referencias y manifiestos por ruta, nombre y huella privada local incluso tras renombrado, junto con patrones de archivos sensibles y un detector de secretos. Cubrir ramas nuevas, etiquetas y todos los commits salientes. No publicar el manifiesto ni imprimir coincidencias sensibles. Documentar la instalación, las limitaciones en clones sin originales y el riesgo de omitir hooks. Probar con muestras sintéticas permitidas y prohibidas, incluida una eliminada en otro commit. Repetir los controles públicos en CI antes de integrar. La CI posterior al push no impide la primera exposición.
+
 - JWT de acceso breve y renovación rotatoria solo en cookies HttpOnly, SameSite y Secure en producción. Prohibido localStorage y sessionStorage. Exigir token CSRF y comprobar origen en operaciones inseguras.
 - Validar rol, objeto, vínculo activo y estado de cuenta en cada solicitud. Al suspender, invalidar sesiones y renovaciones del entrenador y sus clientes incluso con tokens emitidos. Probar acceso cruzado y tokens anteriores.
 - Invitación individual de un uso por 72 horas, Argon2 y consentimiento versionado en F1. Auditar acciones críticas sin secretos.
