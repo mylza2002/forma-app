@@ -1,0 +1,20 @@
+# Verificación
+
+Desde la raíz en PowerShell, con originales privados disponibles localmente:
+
+```powershell
+git status --short --branch
+git diff --check main...HEAD
+git log --all -- docs/references
+git check-ignore docs/references/SHA256SUMS
+Get-Content docs/references/SHA256SUMS -Encoding UTF8 | ForEach-Object {
+  $hash,$name = $_ -split '  ',2
+  if ((Get-FileHash -Algorithm SHA256 -LiteralPath "docs/references/$name").Hash -ne $hash) { throw $name }
+}
+(Select-String -Path docs/BUSINESS_RULES.md -Pattern '^\| BR-').Count
+(Select-String -Path docs/SCREEN_MAP.md -Pattern '^\| \d+ ').Count
+```
+
+Esperar historial vacío para referencias, exclusión activa, hashes sin errores, 33 reglas y 48 pantallas. Una clonación pública carece del manifiesto privado.
+
+Desde F0c usar pytest, pytest-django, factory_boy y PostgreSQL real, nunca SQLite. Cobertura global backend ≥85 % y servicios críticos 100 %. Hypothesis para movimientos, aislamiento por rol, inmutabilidad y migraciones reversibles. Desde F0e Vitest y Testing Library con objetivo inicial 85 % funcional. Playwright para flujos críticos y k6 para carga. Sin pruebas artificiales ni umbrales reducidos.
