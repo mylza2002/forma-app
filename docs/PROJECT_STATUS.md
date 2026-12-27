@@ -1,4 +1,4 @@
-# Estado · F0a aprobada con ajustes de cierre
+# Estado · F0a cerrada y F0b en revisión
 
 Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-foundations y PR #1 en borrador. Verificados tres SHA-256 locales, exclusión del manifiesto y originales en el historial público accesible de ambas ramas y referencias del PR, sin etiquetas. Matriz de 33 reglas y 48 pantallas comprobada. ADR 0001–0004 aceptados como diseño. Sin implementación de BR, migraciones, API ni CI. Ver [decisiones pendientes](OPEN_QUESTIONS.md).
 
@@ -12,4 +12,6 @@ Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-fou
 | F0f · chore(security) | Seguridad y observabilidad | Verificar redacción de datos y configuración por ambiente | SECURITY |
 | F0g · ci | Integración y cierre | [Bloqueo automatizado previo al push](SECURITY.md) de referencias privadas, secretos y archivos sensibles, CI verde, siete servicios saludables, instalación inferior a 15 min, OpenAPI y cobertura | TESTING, OPERATIONS y cierre |
 
-Configuración técnica externa revisada en modo lectura para la comparación solicitada. Autorizada solo la preparación del diseño de F0b. Esperar aprobación expresa antes de implementar Docker. Las comprobaciones de aplicaciones se reparten entre F0c, F0d y F0e. Verificación integral en F0g. Cada fila requiere aprobación separada. F1 exige cierre formal de F0.
+F0b autorizada y ejecutada. ADR 0005–0010, configuración resuelta en tres ambientes, cuatro imágenes base propias, PostgreSQL, Redis y Mailpit saludables. Persistencia probada tras recreación en proyecto de pruebas independiente. Consultar [evidencia y diferimientos](F0B.md). No hay aplicaciones ejecutables todavía.
+
+Esperar revisión y autorización expresa antes de F0c. Próximo alcance propuesto: configuración Django y Celery, usuario mínimo y migraciones reversibles sobre PostgreSQL, servicios técnicos y pruebas reales de worker y beat. Sin flujos de autenticación. F0d y F0e completarán API e interfaz. Verificación integral en F0g. Cada fila requiere aprobación separada. F1 exige cierre formal de F0.

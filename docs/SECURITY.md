@@ -1,5 +1,13 @@
 # Controles requeridos · pendientes de implementación
 
+## Infraestructura disponible en F0b
+
+El contexto Docker permite únicamente la configuración Nginx. Docker recibe también los archivos de control que necesita para construir. Mantener COPY selectivo y prohibir secretos en capas, ARG o ENV de construcción. Revisar [pruebas de imágenes](F0B.md). No compartir salidas completas de inspect o config, que pueden incluir variables de ejecución. Restringir acceso al daemon y al archivo .env.
+
+Mailpit sin autenticación se limita a loopback y a una red de desarrollo. Usar solo correo sintético. Eliminar esa red de cualquier despliegue externo. Redis queda en la red data sin publicación. La separación lógica de bases no proporciona aislamiento de seguridad.
+
+En desarrollo y pruebas el usuario inicial de PostgreSQL tiene privilegios de administración. Antes de utilizar datos reales, aprovisionar un rol de mínimos privilegios separado del rol migrador. Producción exige credenciales de administración y aplicación independientes. La creación y validación de roles y los secretos del proveedor siguen pendientes. No desplegar estas bases de imagen como aplicaciones terminadas.
+
 ## Repositorio público
 
 Cualquier persona puede leer, clonar y redistribuir técnicamente el contenido publicado, incluidos el historial, los metadatos de autor y los cambios en PR en borrador. Tratar comentarios, logs y artefactos de CI como públicos. Las copias externas pueden sobrevivir a una retirada. Mantener la visibilidad actual salvo autorización expresa del responsable.

@@ -1,5 +1,11 @@
 # Historial
 
+## F0b · Infraestructura en revisión
+
+- Compose aislado por ambiente, PostgreSQL, Redis con AOF y Mailpit de desarrollo.
+- Bases sin privilegios para Python, Node y Nginx. Configuración de proxy y dos Dockerfiles por etapas.
+- Comandos PowerShell y Makefile, verificaciones de redes, imágenes, configuración y persistencia. Ver [resultados](docs/F0B.md).
+
 ## F0a · Cierre documental
 
 - Inicialización de Git y conservación exclusivamente local de las fuentes y su manifiesto SHA-256.
