@@ -1,0 +1,12 @@
+# Allow only the production proxy configuration.
+**
+!docker/
+!docker/nginx/
+!docker/nginx/nginx.conf
+docs/references/
+.env*
+.git/
+**/*.pem
+**/*.key
+**/*.sql
+**/*.dump

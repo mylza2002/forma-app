@@ -1,0 +1,77 @@
+name: forma
+
+x-python: &python
+  profiles: [apps]
+  image: ${COMPOSE_PROJECT_NAME}-python:foundation
+  build:
+    context: .
+    dockerfile: Dockerfile.backend
+    target: runtime
+  environment: &env
+    FORMA_DB_HOST: db
+    FORMA_DB_PORT: "5432"
+    CELERY_BROKER_URL: redis://redis:6379/0
+    FORMA_CACHE_URL: redis://redis:6379/1
+    SENTRY_DSN: ${SENTRY_DSN:-}
+  networks: [app, data]
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+  security_opt: [no-new-privileges:true]
+
+services:
+  db:
+    image: postgres:16.16-bookworm@sha256:13549a9e842d6c688c77087e518976f54fa998fb961eeb642e9f86ff0af27caa
+    networks: [data]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  redis:
+    image: redis:8.2.13-bookworm@sha256:af882a19a8c1a631440473ac3442aa399d0c3440a8f2634e74f3e8926d8038a8
+    networks: [data]
+    volumes: [redis_data:/data]
+    mem_limit: 512m
+    command: [redis-server, --appendonly, "yes", --appendfsync, everysec, --maxmemory, 256mb, --maxmemory-policy, noeviction]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    <<: *python
+    command: [gunicorn, config.wsgi:application, --bind, "0.0.0.0:8100"]
+
+  worker:
+    <<: *python
+    command: [celery, -A, config, worker, --loglevel=INFO]
+
+  beat:
+    <<: *python
+    networks: [data, app]
+    deploy: {replicas: 1}
+    command: [celery, -A, config, beat, --schedule=/var/lib/forma/beat/schedule, --loglevel=INFO]
+    volumes: [beat_data:/var/lib/forma/beat]
+
+  frontend:
+    profiles: [apps]
+    image: ${COMPOSE_PROJECT_NAME}-frontend:foundation
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      target: development
+    command: [npm, run, dev, --, --host, 0.0.0.0]
+    networks: [app]
+    security_opt: [no-new-privileges:true]
+
+networks:
+  app: {}
+  data: {internal: true}
+volumes:
+  postgres_data: {}
+  redis_data: {}
+  beat_data: {}

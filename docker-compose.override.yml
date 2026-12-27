@@ -1,0 +1,40 @@
+x-db: &db
+  FORMA_ENV: development
+  FORMA_DB_NAME: ${FORMA_DB_NAME:?run init-local.ps1}
+  FORMA_DB_USER: ${FORMA_DB_USER:?run init-local.ps1}
+  FORMA_DB_PASSWORD: ${FORMA_DB_PASSWORD:?run init-local.ps1}
+
+x-dev: &dev
+  environment:
+    <<: *db
+    EMAIL_HOST: mailpit
+    EMAIL_PORT: "1025"
+  networks: [mail]
+  depends_on:
+    mailpit: {condition: service_healthy}
+
+services:
+  db:
+    environment:
+      POSTGRES_DB: ${FORMA_DB_NAME:?required}
+      POSTGRES_USER: ${FORMA_DB_USER:?required}
+      POSTGRES_PASSWORD: ${FORMA_DB_PASSWORD:?required}
+  backend: *dev
+  worker: *dev
+  beat:
+    environment: *db
+  frontend:
+    ports: ["127.0.0.1:${FORMA_FRONTEND_PORT:-5175}:5173"]
+  mailpit:
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    user: "10001:10001"
+    networks: [mail]
+    ports: ["127.0.0.1:${FORMA_MAILPIT_PORT:-8026}:8025"]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+networks:
+  mail: {}

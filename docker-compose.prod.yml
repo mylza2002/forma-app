@@ -1,0 +1,21 @@
+name: forma-prod
+x-prod: &prod
+  environment:
+    FORMA_ENV: production
+    FORMA_DB_NAME: ${FORMA_PROD_DB_NAME:?required}
+    FORMA_DB_USER: ${FORMA_PROD_DB_USER:?required}
+    FORMA_DB_PASSWORD: ${FORMA_PROD_DB_PASSWORD:?required}
+
+services:
+  db:
+    environment:
+      POSTGRES_DB: ${FORMA_PROD_DB_NAME:?required}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${FORMA_PROD_ADMIN_PASSWORD:?required}
+  backend: *prod
+  worker: *prod
+  beat: *prod
+  frontend:
+    build: {target: production}
+    command: ["-g", "daemon off;"]
+    expose: ["8080"]

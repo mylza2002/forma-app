@@ -1,0 +1,21 @@
+name: forma-test
+x-test: &test
+  environment:
+    FORMA_ENV: test
+    FORMA_DB_NAME: forma_test
+    FORMA_DB_USER: forma_test
+    FORMA_DB_PASSWORD: test-only-disposable
+    SENTRY_DSN: ""
+
+services:
+  db:
+    environment:
+      POSTGRES_DB: forma_test
+      POSTGRES_USER: forma_test
+      POSTGRES_PASSWORD: test-only-disposable
+  backend: *test
+  worker: *test
+  beat: *test
+  frontend:
+    build: {target: build}
+    command: [npm, test]
