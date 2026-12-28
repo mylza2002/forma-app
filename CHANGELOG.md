@@ -1,6 +1,6 @@
 # Historial
 
-## F0d · En revisión
+## F0d · Aprobada tras verificar API-01…20
 
 Salud REST, errores RFC 9457, paginación, Swagger local y tipos verificables. Sonda periódica configurable. [Resultados](docs/F0D.md).
 

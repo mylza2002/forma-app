@@ -9,3 +9,5 @@ Orden obligatorio por dominio y fase: modelos y services, pruebas, API, interfaz
 Al cerrar cada fase o subfase, responde en español en un máximo de 400 palabras salvo bloqueo crítico. Usa únicamente Implementado, Validaciones, Git, Pendientes y riesgos, Siguiente fase y Decisiones requeridas. Resume pruebas, cobertura, lint, criterios, rama, último commit, PR y estado real. Evita repetir entregas anteriores. Si solo falta aprobación, pide únicamente autorización para continuar. Para decisiones adicionales incluye una recomendación concreta.
 
 Documenta en el repositorio las evidencias detalladas, archivos, estructura, ADR, comandos, pruebas, lint, build, cobertura, matrices, migraciones, OpenAPI, riesgos y verificación personal. Enlaza la documentación y el PR en la entrega. Distingue planes de resultados ejecutados.
+
+Antes de implementar cualquier cambio, registra en la documentación del repositorio todos los criterios de aceptación, requisitos adicionales y condiciones de aprobación comunicados por el usuario. Conserva sus identificadores, dependencias entre fases y estado hasta verificar cada uno con evidencias reales.

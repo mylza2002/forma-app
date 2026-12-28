@@ -143,3 +143,74 @@ def test_probe_config(monkeypatch):
         monkeypatch.setenv("FORMA_PROBE_SECONDS", raw)
         with pytest.raises(ImproperlyConfigured):
             database_schedule("test")
+
+
+def test_wire_types():
+    from datetime import UTC, datetime
+    from decimal import Decimal
+
+    from rest_framework.renderers import JSONRenderer
+
+    class Sample(serializers.Serializer):
+        id = serializers.UUIDField()
+        instant = serializers.DateTimeField()
+        day = serializers.DateField()
+        value = serializers.DecimalField(max_digits=6, decimal_places=2)
+        active = serializers.BooleanField()
+        note = serializers.CharField(allow_null=True)
+
+    instant = datetime(2026, 1, 1, 2, tzinfo=UTC)
+    sample = Sample(
+        {
+            "id": UUID(int=1),
+            "instant": instant,
+            "day": instant.date(),
+            "value": Decimal("12.40"),
+            "active": False,
+            "note": None,
+        }
+    )
+    assert json.loads(JSONRenderer().render(sample.data)) == {
+        "id": str(UUID(int=1)),
+        "instant": "2025-12-31T21:00:00-05:00",
+        "day": "2026-01-01",
+        "value": "12.40",
+        "active": False,
+        "note": None,
+    }
+
+
+@pytest.mark.django_db
+def test_stable_pages():
+    from apps.accounts.models import User
+
+    for n in (3, 1, 2):
+        User.objects.create_user(f"user{n}@example.org", "CLIENT", id=UUID(int=n))
+
+    def page(queryset, number):
+        req = APIRequestFactory().get("/", {"page": number, "page_size": 2})
+        pager = api_settings.DEFAULT_PAGINATION_CLASS()
+        rows = pager.paginate_queryset(queryset, APIView().initialize_request(req))
+        return [row.pk.int for row in rows]
+
+    for qs in (User.objects.order_by(), User.objects.order_by("role")):
+        assert page(qs, 1) + page(qs, 2) == [1, 2, 3]
+    assert page(User.objects.order_by("-email"), 1) == [3, 2]
+    with pytest.raises(ValueError):
+        page(User.objects.order_by("?"), 1)
+
+
+def test_url_inventory():
+    from config.urls import urlpatterns
+
+    assert sorted(str(route.pattern) for route in urlpatterns) == sorted(
+        [
+            LIVE[1:],
+            READY[1:],
+            "api/schema/",
+            "api/docs/",
+            "api/docs/assets/swagger-ui.css",
+            "api/docs/assets/swagger-ui-bundle.js",
+            "api/docs/assets/swagger-ui-standalone-preset.js",
+        ]
+    )

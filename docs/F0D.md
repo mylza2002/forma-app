@@ -41,3 +41,18 @@ Proyecto aislado forma-ci-a462809f350f. 19 pruebas previas y 13 nuevas. 331 inst
 Worker recuperó tareas tras reinicio, Beat conservó estado y se verificó reconexión a Redis y reintento. Configuración de tres ambientes válida, sonda desactivada por defecto en producción y período observado de 15 s en desarrollo con expiración de 14 s. Cuatro imágenes revisadas sin incidencias. Backend, worker, beat, db, redis y mailpit saludables. npm ci y npm ls --depth=0 desde tools/api confirmaron las versiones bloqueadas, auditoría sin vulnerabilidades reportadas.
 
 F0e requiere aprobación para iniciar React, Vite, Tailwind, TanStack Query y PWA. Validar compilación, renderizado, accesibilidad y exclusión de datos sensibles de cachés. Sin modo sin conexión. Integración continua y arranque integral en F0g.
+
+## Condición de cierre adicional
+
+API-01…20 superadas. Cierre aprobado. Regresión con `python docker/scripts/test-backend.py --recovery` en forma-ci-16cc4ac7b6b7. Se ejecutaron las 32 pruebas anteriores y tres nuevas en tests/test_api.py (test_wire_types, test_stable_pages, test_url_inventory). Producción bloqueó las rutas de documentación. `python tools/api/contract.py` dos veces sin diferencias. API-16 ahora ordena por clave primaria al faltar orden, desempata por esa clave y rechaza orden aleatorio. Las listas en memoria conservan el orden de entrada.
+
+|ID|Criterio|Resultado observado|Estado|
+|---|---|---|---|
+|API-13|Permisos seguros por defecto|Vista sin configuración, 403|Superada|
+|API-14|Swagger y esquema por ambiente|Acceso local y 404 en producción|Superada|
+|API-15|Serialización consistente|JSON de fechas, UUID, decimal, nulos y booleanos|Superada|
+|API-16|Límites y orden determinista|Páginas con empates en PostgreSQL|Superada|
+|API-17|Request ID|UUID por petición y correlación|Superada|
+|API-18|Errores sin información sensible|Fallos HTTP y validación|Superada|
+|API-19|Contrato TS reproducible|Dos generaciones comparadas con Git|Superada|
+|API-20|Sin endpoints funcionales|Inventario de rutas permitidas|Superada|
