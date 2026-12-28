@@ -17,7 +17,12 @@ coverage/
 .vscode/
 .DS_Store
 Thumbs.db
-/docs/references/
+/docs/references/*
+!/docs/references/FORMA · Prototipo final.html
+!/docs/references/FORMA-especificacion-tecnica.md
+!/docs/references/FORMA-prototipo-pantallas-y-anotaciones.pdf
+.ruff_cache/
+.mypy_cache/
 /FORMA*.html
 /FORMA*.pdf
 /FORMA-especificacion-tecnica.md

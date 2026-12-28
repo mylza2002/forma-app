@@ -1,6 +1,6 @@
 # Verificación
 
-Desde la raíz en PowerShell, con originales privados disponibles localmente:
+Desde la raíz en PowerShell, con el manifiesto privado local:
 
 ```powershell
 git status --short --branch
@@ -15,6 +15,6 @@ Get-Content docs/references/SHA256SUMS -Encoding UTF8 | ForEach-Object {
 (Select-String -Path docs/SCREEN_MAP.md -Pattern '^\| \d+ ').Count
 ```
 
-Esperar historial vacío para referencias, exclusión activa, hashes sin errores, 33 reglas y 48 pantallas. Una clonación pública carece del manifiesto privado.
+Esperar solo los tres originales versionados, exclusión activa del manifiesto, hashes sin errores, 33 reglas y 48 pantallas. Una clonación pública carece del manifiesto privado.
 
 Desde F0c usar pytest, pytest-django, factory_boy y PostgreSQL real, nunca SQLite. Cobertura global backend ≥85 % y servicios críticos 100 %. Hypothesis para movimientos, aislamiento por rol, inmutabilidad y migraciones reversibles. Desde F0e Vitest y Testing Library con objetivo inicial 85 % funcional. Playwright para flujos críticos y k6 para carga. Sin pruebas artificiales ni umbrales reducidos.
