@@ -1,12 +1,12 @@
 # Controles requeridos · pendientes de implementación
 
-## Infraestructura disponible en F0b
+## Infraestructura disponible en F0c
 
-El contexto Docker permite únicamente la configuración Nginx. Docker recibe también los archivos de control que necesita para construir. Mantener COPY selectivo y prohibir secretos en capas, ARG o ENV de construcción. Revisar [pruebas de imágenes](F0B.md). No compartir salidas completas de inspect o config, que pueden incluir variables de ejecución. Restringir acceso al daemon y al archivo .env.
+El contexto Docker permite la configuración Nginx, archivos Python del backend, bloqueos y pyproject.toml. Docker recibe también los archivos de control que necesita para construir. Mantener COPY selectivo y prohibir secretos en capas, ARG o ENV de construcción. Revisar [pruebas de imágenes](F0B.md). No compartir salidas completas de inspect o config, que pueden incluir variables de ejecución. Restringir acceso al daemon y al archivo .env.
 
 Mailpit sin autenticación se limita a loopback y a una red de desarrollo. Usar solo correo sintético. Eliminar esa red de cualquier despliegue externo. Redis queda en la red data sin publicación. La separación lógica de bases no proporciona aislamiento de seguridad.
 
-En desarrollo y pruebas el usuario inicial de PostgreSQL tiene privilegios de administración. Antes de utilizar datos reales, aprovisionar un rol de mínimos privilegios separado del rol migrador. Producción exige credenciales de administración y aplicación independientes. La creación y validación de roles y los secretos del proveedor siguen pendientes. No desplegar estas bases de imagen como aplicaciones terminadas.
+En desarrollo y pruebas el usuario inicial de PostgreSQL tiene privilegios de administración. El proceso de aplicación usa forma_app y los cambios de esquema usan forma_migrator. Producción exige credenciales de administración y aplicación independientes. Los roles se verificaron en PostgreSQL local. Los secretos del proveedor siguen pendientes. No desplegar estas bases de imagen como aplicaciones terminadas.
 
 ## Repositorio público
 
@@ -25,5 +25,9 @@ Instalar y probar un control local pre-push que bloquee referencias no autorizad
 - Restringir servicios internos a la red privada. Excluir herramientas de desarrollo y bloquear seed_demo en producción incluso por invocación directa. Ningún secreto real en Git.
 
 ## Alta segura de superadmin prevista
+
+El rol de producto SUPERADMIN no implica is_staff ni is_superuser. Reservar el comando interactivo `docker compose exec backend python manage.py createsuperuser` para un administrador interno explícitamente autorizado. No usarlo para un superadmin solo funcional. Para este último esperar al flujo de alta de F1. No pasar claves por línea de comandos ni crear usuarios durante el arranque.
+
+En producción exigir FORMA_PROD_HSTS_POLICY. Elegir host para limitar HSTS al host durante 3600 segundos. Django advierte W005 y W021 en ese caso. Elegir preload solo tras verificar TLS permanente de todos los subdominios y autorizar el alcance de un año. El encabezado no inscribe automáticamente ningún dominio. La prueba estricta usa example.invalid. Nunca exponer Gunicorn fuera de un proxy confiable.
 
 Tras migrar y habilitar la gestión de cuentas, un operador autorizado abrirá una consola privada del backend en el ambiente verificado. El titular ejecutará createsuperuser de forma interactiva con correo individual y contraseña única de gestor seguro, sin argumentos secretos ni contraseñas compartidas. Verificar rol SUPERADMIN, acceso, registro de auditoría y cierre de consola. Nunca usar semillas para crear acceso productivo. Validar este procedimiento antes de habilitarlo.

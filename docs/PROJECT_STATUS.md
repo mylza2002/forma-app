@@ -1,6 +1,6 @@
-# Estado · F0a cerrada y F0b en revisión
+# Estado · F0a y F0b cerradas, F0c en revisión
 
-Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-foundations y PR #1 en borrador. Verificados tres SHA-256 locales, exclusión del manifiesto y originales en el historial público accesible de ambas ramas y referencias del PR, sin etiquetas. Matriz de 33 reglas y 48 pantallas comprobada. ADR 0001–0004 aceptados como diseño. Sin implementación de BR, migraciones, API ni CI. Ver [decisiones pendientes](OPEN_QUESTIONS.md).
+Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-foundations y PR #1 en borrador. Por autorización posterior se versionan los tres originales de docs/references/ sin cambios. Solo el manifiesto permanece privado. Continúan pendientes 33 BR, 48 pantallas, API y CI. Ver [decisiones pendientes](OPEN_QUESTIONS.md).
 
 | Subfase y commit previsto | Alcance | Aceptación y pruebas | Documentación |
 |---|---|---|---|
@@ -12,6 +12,6 @@ Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-fou
 | F0f · chore(security) | Seguridad y observabilidad | Verificar redacción de datos y configuración por ambiente | SECURITY |
 | F0g · ci | Integración y cierre | [Bloqueo automatizado previo al push](SECURITY.md) de referencias privadas, secretos y archivos sensibles, CI verde, siete servicios saludables, instalación inferior a 15 min, OpenAPI y cobertura | TESTING, OPERATIONS y cierre |
 
-F0b autorizada y ejecutada. ADR 0005–0010, configuración resuelta en tres ambientes, cuatro imágenes base propias, PostgreSQL, Redis y Mailpit saludables. Persistencia probada tras recreación en proyecto de pruebas independiente. Consultar [evidencia y diferimientos](F0B.md). No hay aplicaciones ejecutables todavía.
+F0b cerrada por aprobación expresa. Se conserva la [evidencia original](F0B.md). Durante F0b cambió el identificador del contenedor auxiliar de auditoría de finanzas. Causa desconocida. No se investigaron recursos ajenos en F0c.
 
-Esperar revisión y autorización expresa antes de F0c. Próximo alcance propuesto: configuración Django y Celery, usuario mínimo y migraciones reversibles sobre PostgreSQL, servicios técnicos y pruebas reales de worker y beat. Sin flujos de autenticación. F0d y F0e completarán API e interfaz. Verificación integral en F0g. Cada fila requiere aprobación separada. F1 exige cierre formal de F0.
+F0c ejecutada con seis servicios saludables, usuario mínimo, roles de base de datos, migración, 19 pruebas y 87,02 % de cobertura. Consultar [BE-01…18](F0C.md) y ADR 0011–0014. Esperar revisión y autorización expresa antes de F0d. Propuesta siguiente: salud REST, contrato OpenAPI y tipos TypeScript. F0e cubrirá frontend y F0g integración completa. F1 exige cierre formal de F0.

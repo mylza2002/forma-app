@@ -1,6 +1,12 @@
 # Historial
 
-## F0b · Infraestructura en revisión
+## F0c · Backend en revisión
+
+- Aprobación del cierre de F0b. Se preservó el volumen de desarrollo existente y se aplicaron permisos separados de aplicación y migración.
+- Se incorporaron los tres documentos originales al repositorio por autorización expresa. El manifiesto sigue siendo local.
+- Usuario personalizado, Argon2, reloj de negocio, migraciones, Gunicorn, tareas reales y comprobaciones de recuperación. Ver [resultados](docs/F0C.md).
+
+## F0b · Infraestructura cerrada
 
 - Compose aislado por ambiente, PostgreSQL, Redis con AOF y Mailpit de desarrollo.
 - Bases sin privilegios para Python, Node y Nginx. Configuración de proxy y dos Dockerfiles por etapas.

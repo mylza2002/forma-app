@@ -1,6 +1,12 @@
 # Modelo conceptual
 
-Sin migraciones en F0a. Entidades previstas con UUID y marcas de creación y actualización.
+## Identidad implementada
+
+accounts.User corresponde a forma.accounts_user. UUID v4, email obligatorio con unicidad exacta y por Lower(email), restricción no vacío y sin espacios exteriores, role de hasta diez caracteres limitado a SUPERADMIN, TRAINER o CLIENT. created_at y updated_at son instantes conscientes. Django gestiona password, last_login, is_active, is_staff, is_superuser, grupos y permisos. Las dos banderas administrativas son falsas por defecto. Un rol funcional nunca las activa por sí mismo.
+
+accounts.0001_initial depende de auth.0012 y configura el modelo intercambiable desde el inicio. Ver [ADR 0012](adr/0012-roles-y-tiempo.md). Los permisos de los objetos futuros dependen del rol que ejecute las migraciones. Ver [ADR 0011](adr/0011-postgresql.md).
+
+F0c incluye accounts.0001_initial. El diagrama de negocio sigue siendo conceptual. Entidades previstas con UUID y marcas de creación y actualización.
 
 ```mermaid
 erDiagram
