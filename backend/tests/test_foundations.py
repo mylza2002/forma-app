@@ -53,8 +53,13 @@ def test_production(monkeypatch):
     with pytest.raises(ImproperlyConfigured):
         runpy.run_module("config.settings.production")
     monkeypatch.setattr(base, "SECRET_KEY", secrets.token_hex(40))
+    monkeypatch.setenv("FORMA_HSTS_POLICY", "host")
     config = runpy.run_module("config.settings.production")
     assert not config["DEBUG"] and config["CSRF_COOKIE_SECURE"]
+    assert not config["SECURE_HSTS_PRELOAD"]
+    monkeypatch.setenv("FORMA_HSTS_POLICY", "invalid")
+    with pytest.raises(ImproperlyConfigured):
+        runpy.run_module("config.settings.production")
 
 
 def test_scheduler_exclusion(tmp_path):

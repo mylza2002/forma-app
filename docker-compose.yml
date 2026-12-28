@@ -1,13 +1,13 @@
 name: forma
 
 x-python: &python
-  profiles: [apps]
   image: ${COMPOSE_PROJECT_NAME}-python:foundation
   build:
     context: .
     dockerfile: Dockerfile.backend
     target: runtime
-  environment: &env
+  environment:
+    FORMA_DB_USER: forma_app
     FORMA_DB_HOST: db
     FORMA_DB_PORT: "5432"
     CELERY_BROKER_URL: redis://redis:6379/0
@@ -44,17 +44,35 @@ services:
 
   backend:
     <<: *python
+    healthcheck:
+      test: ["CMD", "python", "manage.py", "health", "web"]
+      interval: 15s
+      timeout: 10s
+      start_period: 20s
+      retries: 4
     command: [gunicorn, config.wsgi:application, --bind, "0.0.0.0:8100"]
 
   worker:
     <<: *python
-    command: [celery, -A, config, worker, --loglevel=INFO]
+    healthcheck:
+      test: ["CMD", "python", "manage.py", "health", "worker"]
+      interval: 15s
+      timeout: 10s
+      start_period: 20s
+      retries: 4
+    command: [celery, -A, config.celery, worker, --concurrency=2, --loglevel=INFO]
 
   beat:
     <<: *python
+    healthcheck:
+      test: ["CMD", "python", "manage.py", "health", "beat"]
+      interval: 15s
+      timeout: 10s
+      start_period: 20s
+      retries: 4
     networks: [data, app]
     deploy: {replicas: 1}
-    command: [celery, -A, config, beat, --schedule=/var/lib/forma/beat/schedule, --loglevel=INFO]
+    command: [celery, -A, config.celery, beat, --scheduler=config.scheduler:SingletonScheduler, --schedule=/var/lib/forma/beat/schedule, --loglevel=INFO]
     volumes: [beat_data:/var/lib/forma/beat]
 
   frontend:

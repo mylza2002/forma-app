@@ -2,8 +2,10 @@ name: forma-prod
 x-prod: &prod
   environment:
     FORMA_ENV: production
+    FORMA_HSTS_POLICY: ${FORMA_PROD_HSTS_POLICY:?choose host or preload}
     FORMA_DB_NAME: ${FORMA_PROD_DB_NAME:?required}
-    FORMA_DB_USER: ${FORMA_PROD_DB_USER:?required}
+    DJANGO_SECRET_KEY: ${FORMA_PROD_SECRET_KEY:?required}
+    DJANGO_ALLOWED_HOSTS: ${FORMA_PROD_HOSTS:?required}
     FORMA_DB_PASSWORD: ${FORMA_PROD_DB_PASSWORD:?required}
 
 services:

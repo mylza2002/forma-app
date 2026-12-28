@@ -1,8 +1,8 @@
 x-db: &db
   FORMA_ENV: development
   FORMA_DB_NAME: ${FORMA_DB_NAME:?run init-local.ps1}
-  FORMA_DB_USER: ${FORMA_DB_USER:?run init-local.ps1}
-  FORMA_DB_PASSWORD: ${FORMA_DB_PASSWORD:?run init-local.ps1}
+  FORMA_DB_PASSWORD: ${FORMA_APP_PASSWORD:?run credentials.py}
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?run credentials.py}
 
 x-dev: &dev
   environment:

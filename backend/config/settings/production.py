@@ -21,7 +21,12 @@ if (
 ):
     raise ImproperlyConfigured("Expected private Redis endpoints")
 SECURE_SSL_REDIRECT = True
-SECURE_HSTS_SECONDS = 3600
+policy = required("FORMA_HSTS_POLICY")
+if policy not in {"host", "preload"}:
+    raise ImproperlyConfigured("Invalid HSTS policy")
+SECURE_HSTS_INCLUDE_SUBDOMAINS = policy == "preload"
+SECURE_HSTS_PRELOAD = policy == "preload"
+SECURE_HSTS_SECONDS = 31536000 if SECURE_HSTS_PRELOAD else 3600
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

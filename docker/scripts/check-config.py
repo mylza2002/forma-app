@@ -16,8 +16,8 @@ for mode in ("development", "test", "prod"):
     dev = mode == "development"
     project = "forma" if dev else "forma-" + mode
     args = ["docker", "compose", "-p", project, "--profile", "apps"]
-    env = dict(os.environ, FORMA_PROD_DB_NAME="validation", FORMA_PROD_DB_USER="validation",
-               FORMA_PROD_DB_PASSWORD="validation-only", FORMA_PROD_ADMIN_PASSWORD="synthetic-only")
+    env = dict(os.environ, FORMA_PROD_DB_NAME="validation", FORMA_PROD_SECRET_KEY="validation", FORMA_PROD_HOSTS="example.invalid",
+               FORMA_PROD_DB_PASSWORD="validation-only", FORMA_PROD_ADMIN_PASSWORD="synthetic-only", FORMA_PROD_HSTS_POLICY="host")
     if not dev:
         args += ["-f", "docker-compose.yml", "-f", f"docker-compose.{mode}.yml"]
     args += ["config"]
@@ -50,7 +50,7 @@ for mode in ("development", "test", "prod"):
             require(values["FORMA_ENV"] == ("production" if mode == "prod" else mode), name)
             for key in ("USER", "PASSWORD", "NAME"):
                 pg = "POSTGRES_" + ("DB" if key == "NAME" else key)
-                separate = mode == "prod" and key in ("USER", "PASSWORD")
+                separate = key in ("USER", "PASSWORD")
                 require((values["FORMA_DB_" + key] != services["db"]["environment"][pg]) == separate, key)
             deps = service["depends_on"]
             mail = dev and name != "beat"

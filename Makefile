@@ -1,10 +1,13 @@
 .DEFAULT_GOAL := config
-.PHONY: config up infra-up down ps logs build verify migrate seed shell test lint
+.PHONY: config up infra-up down ps logs build verify migrate seed shell test lint provision recovery
 
 config:
 	python docker/scripts/check-config.py
 
-up infra-up:
+up:
+	docker compose up -d --build --wait
+
+infra-up:
 	docker compose up -d --wait db redis mailpit
 
 down:
@@ -25,12 +28,26 @@ verify: config
 	python docker/scripts/check-images.py
 	docker run --rm forma-proxy:foundation -t
 
-test: verify
-	powershell.exe -NoProfile -File docker/scripts/verify-infrastructure.ps1
+test:
+	python docker/scripts/test-backend.py
+
+recovery:
+	python docker/scripts/test-backend.py --recovery
 
 lint:
 	git diff --check
-	docker compose --profile apps config --quiet
+	python docker/scripts/check-config.py
+	docker build -q -f Dockerfile.backend --target test -t forma-lint:f0c .
+	docker run --rm forma-lint:f0c sh -ec "ruff check --no-cache . && black --check . && mypy apps config tests"
 
-migrate seed shell:
-	$(error $@ requires F0c or later)
+provision:
+	python docker/scripts/database.py provision
+
+migrate:
+	python docker/scripts/database.py migrate
+
+seed:
+	docker compose exec -T backend python manage.py seed_demo
+
+shell:
+	docker compose exec backend python manage.py shell
