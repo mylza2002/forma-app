@@ -2,6 +2,7 @@ name: forma-prod
 x-prod: &prod
   environment:
     FORMA_ENV: production
+    FORMA_PROBE_SECONDS: ${FORMA_PROD_PROBE_SECONDS:-0}
     FORMA_HSTS_POLICY: ${FORMA_PROD_HSTS_POLICY:?choose host or preload}
     FORMA_DB_NAME: ${FORMA_PROD_DB_NAME:?required}
     DJANGO_SECRET_KEY: ${FORMA_PROD_SECRET_KEY:?required}

@@ -48,6 +48,8 @@ for mode in ("development", "test", "prod"):
         if name in ("backend", "worker", "beat"):
             require(service["image"] == project + "-python:foundation", name)
             require(values["FORMA_ENV"] == ("production" if mode == "prod" else mode), name)
+            require(int(values["FORMA_PROBE_SECONDS"]) >= 0, "invalid probe interval")
+            require(service["build"]["target"] == {"development":"development","prod":"runtime","test":"test"}[mode], "Python target")
             for key in ("USER", "PASSWORD", "NAME"):
                 pg = "POSTGRES_" + ("DB" if key == "NAME" else key)
                 separate = key in ("USER", "PASSWORD")

@@ -1,10 +1,12 @@
 x-db: &db
   FORMA_ENV: development
+  FORMA_PROBE_SECONDS: ${FORMA_PROBE_SECONDS:-15}
   FORMA_DB_NAME: ${FORMA_DB_NAME:?run init-local.ps1}
   FORMA_DB_PASSWORD: ${FORMA_APP_PASSWORD:?run credentials.py}
   DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?run credentials.py}
 
 x-dev: &dev
+  build: {target: development}
   environment:
     <<: *db
     EMAIL_HOST: mailpit
@@ -22,6 +24,7 @@ services:
   backend: *dev
   worker: *dev
   beat:
+    build: {target: development}
     environment: *db
   frontend:
     ports: ["127.0.0.1:${FORMA_FRONTEND_PORT:-5175}:5173"]

@@ -50,6 +50,20 @@ try:
         raise RuntimeError("Expected fail-closed production secret check")
     production += ["python", "-c", "import secrets,os,sys;os.environ['DJANGO_SECRET_KEY']=secrets.token_hex(48);os.execvp('python',['python','manage.py',*sys.argv[1:]])"]
     dc(*production, "check", "--deploy", "--fail-level", "WARNING")
+    dc(*production, "shell", "-c", """
+import os
+from django.test import Client
+from django.conf import settings
+from config.schedule import database_schedule
+client = Client(HTTP_HOST='example.invalid')
+for path in ('/api/schema/', '/api/docs/', '/api/docs/assets/swagger-ui.css'):
+    assert client.get(path, secure=True).status_code == 404, path
+assert client.get('/api/v1/health/live/', secure=True).status_code == 200
+assert not settings.API_DOCS_ENABLED
+os.environ.pop('FORMA_PROBE_SECONDS', None)
+assert not database_schedule('production')
+print('Production routes closed OK')
+""")
     denied = subprocess.run(compose + production + ["seed_demo"], capture_output=True)
     if not denied.returncode or b"seed_demo disabled" not in denied.stderr:
         raise RuntimeError("Production seed guard failed")

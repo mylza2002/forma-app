@@ -1,3 +1,9 @@
+FROM node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS contract
+WORKDIR /contract
+COPY tools/api/package.json tools/api/package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+USER node
+
 FROM python:3.12.16-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2 AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 RUN groupadd --gid 10001 forma && useradd --uid 10001 --gid forma --create-home forma \
@@ -14,6 +20,7 @@ RUN pip install --no-cache-dir --require-hashes -r /tmp/dev.txt && pip check
 USER forma:forma
 
 FROM tools AS test
+COPY --from=contract /contract/node_modules/swagger-ui-dist/swagger-ui*.js /contract/node_modules/swagger-ui-dist/swagger-ui.css /srv/swagger/
 COPY backend/pyproject.toml backend/manage.py ./
 COPY backend/apps apps
 COPY backend/config config
@@ -24,3 +31,6 @@ COPY backend/manage.py ./
 COPY backend/apps apps
 COPY backend/config config
 USER forma:forma
+
+FROM runtime AS development
+COPY --from=contract /contract/node_modules/swagger-ui-dist/swagger-ui*.js /contract/node_modules/swagger-ui-dist/swagger-ui.css /srv/swagger/

@@ -12,8 +12,9 @@ class SingletonScheduler(PersistentScheduler):
         except BlockingIOError as exc:
             raise RuntimeError("Beat already active") from exc
         super().setup_schedule()
-        count = self.schedule["check-database"].total_run_count
-        print(f"Persisted dispatch count: {count}", flush=True)
+        if "check-database" in self.schedule:
+            count = self.schedule["check-database"].total_run_count
+            print(f"Persisted dispatch count: {count}", flush=True)
 
     def tick(self, *args, **kwargs):
         delay = super().tick(*args, **kwargs)

@@ -4,10 +4,8 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
-from django.db import connection
-from django.db.migrations.executor import MigrationExecutor
-from redis import Redis
 
+from apps.core.availability import Unavailable, check_dependencies
 from config.celery import app
 
 
@@ -23,7 +21,7 @@ class Command(BaseCommand):
         if level == "web":
             with socket.create_connection(("127.0.0.1", 8100), timeout=2) as sock:
                 sock.sendall(
-                    b"GET / HTTP/1.0\r\nHost: "
+                    b"GET /api/v1/health/live/ HTTP/1.0\r\nX-Forwarded-Proto: https\r\nHost: "
                     + settings.ALLOWED_HOSTS[0].encode()
                     + b"\r\n\r\n"
                 )
@@ -31,7 +29,7 @@ class Command(BaseCommand):
                 if (
                     len(response) < 2
                     or not response[0].startswith(b"HTTP/")
-                    or int(response[1]) >= 500
+                    or response[1] != b"200"
                 ):
                     raise CommandError("Gunicorn not responding")
         elif level == "worker":
@@ -43,13 +41,8 @@ class Command(BaseCommand):
             if time.time() - Path("/tmp/beat.tick").stat().st_mtime > 20:
                 raise CommandError("Scheduler stalled")
         else:
-            connection.ensure_connection()
-            Redis.from_url(settings.CELERY_BROKER_URL, socket_connect_timeout=3).ping()
-            if level == "ready":
-                executor = MigrationExecutor(connection)
-                if (
-                    executor.migration_plan(executor.loader.graph.leaf_nodes())
-                    or "accounts_user" not in connection.introspection.table_names()
-                ):
-                    raise CommandError("Schema not ready")
+            try:
+                check_dependencies(schema=level == "ready")
+            except Unavailable as exc:
+                raise CommandError(str(exc)) from exc
         self.stdout.write(level + " OK")

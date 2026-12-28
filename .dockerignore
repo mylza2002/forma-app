@@ -1,5 +1,8 @@
 # Explicit build inputs only.
 **
+!tools/
+!tools/api/
+!tools/api/package*.json
 !backend/
 !backend/requirements/
 !backend/requirements/*.txt

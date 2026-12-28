@@ -3,6 +3,7 @@ x-test: &test
   build: {target: test}
   environment:
     FORMA_ENV: test
+    FORMA_PROBE_SECONDS: ${FORMA_TEST_PROBE_SECONDS:-5}
     FORMA_DB_NAME: forma_test
     DJANGO_SECRET_KEY: "synthetic-test-only"
     FORMA_DB_PASSWORD: app-test-only

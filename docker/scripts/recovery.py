@@ -25,6 +25,24 @@ def django(code):
                   "from apps.core.tasks import check_database;from django.core.cache import cache;" + code).splitlines()[-1]
 
 
+def http_health(ready):
+    print(output("exec", "-T", "backend", "python", "-c", f"""
+from http.client import HTTPConnection
+import json
+for endpoint, expected in [('live', 200), ('ready', {ready})]:
+    conn = HTTPConnection('127.0.0.1',8100,timeout=10)
+    conn.request('GET','/api/v1/health/'+endpoint+'/')
+    response = conn.getresponse()
+    body = json.loads(response.read())
+    assert response.status == expected, (endpoint,response.status)
+    if expected == 503:
+        assert body['request_id'] == response.getheader('X-Request-ID')
+        assert body['code']=='service_unavailable'
+    conn.close()
+    print(endpoint,expected)
+"""), flush=True)
+
+
 def publish():
     task = django("print(check_database.delay().id)")
     if not re.fullmatch("[a-f0-9-]{36}", task):
@@ -66,16 +84,20 @@ job = publish()
 output("start", "worker")
 verify("probe:" + job)
 worker = output("ps", "-q", "worker")
-output("restart", "redis")
+output("stop", "redis")
+http_health(503)
+output("start", "redis")
 output("up", "-d", "--wait", "--no-deps", "redis")
 verify("probe:" + publish())
 if output("ps", "-q", "worker") != worker:
     raise RuntimeError("Worker replaced")
 print("Redis reconnect OK", flush=True)
 output("stop", "db")
+http_health(503)
 job = publish()
 time.sleep(4)
 output("start", "db")
 verify("probe:" + job, retry=True)
 output("exec", "-T", "backend", "python", "manage.py", "health", "ready")
+http_health(200)
 print("Recovery OK", flush=True)
