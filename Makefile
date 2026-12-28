@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := config
-.PHONY: config up infra-up down ps logs build verify migrate seed shell test lint provision recovery
+.PHONY: config up infra-up down ps logs build verify migrate seed shell test lint provision recovery openapi check-contract
 
 config:
 	python docker/scripts/check-config.py
@@ -24,11 +24,17 @@ build:
 	docker build -f Dockerfile.frontend --target build -t forma-build:foundation .
 	docker build -f Dockerfile.frontend --target production -t forma-proxy:foundation .
 
-verify: config
+openapi:
+	python tools/api/contract.py --write
+
+check-contract:
+	python tools/api/contract.py
+
+verify: config check-contract
 	python docker/scripts/check-images.py
 	docker run --rm forma-proxy:foundation -t
 
-test:
+test: check-contract
 	python docker/scripts/test-backend.py
 
 recovery:
