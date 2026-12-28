@@ -4,6 +4,23 @@ RUN groupadd --gid 10001 forma && useradd --uid 10001 --gid forma --create-home 
     && install -d -o forma -g forma /srv/forma /var/lib/forma/beat
 WORKDIR /srv/forma
 
-# F0c adds a locked dependency builder before runtime.
-FROM base AS runtime
+FROM base AS dependencies
+COPY backend/requirements/runtime.txt /tmp/
+RUN pip install --no-cache-dir --require-hashes -r /tmp/runtime.txt && pip check
+
+FROM dependencies AS tools
+COPY backend/requirements/dev.txt /tmp/
+RUN pip install --no-cache-dir --require-hashes -r /tmp/dev.txt && pip check
+USER forma:forma
+
+FROM tools AS test
+COPY backend/pyproject.toml backend/manage.py ./
+COPY backend/apps apps
+COPY backend/config config
+COPY backend/tests tests
+
+FROM dependencies AS runtime
+COPY backend/manage.py ./
+COPY backend/apps apps
+COPY backend/config config
 USER forma:forma

@@ -1,5 +1,11 @@
-# Allow only the production proxy configuration.
+# Explicit build inputs only.
 **
+!backend/
+!backend/requirements/
+!backend/requirements/*.txt
+!backend/**/*.py
+!backend/manage.py
+!backend/pyproject.toml
 !docker/
 !docker/nginx/
 !docker/nginx/nginx.conf
