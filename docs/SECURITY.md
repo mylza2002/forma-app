@@ -1,8 +1,8 @@
 # Controles requeridos · pendientes de implementación
 
-## Infraestructura disponible en F0c
+## Infraestructura disponible en F0d
 
-El contexto Docker permite la configuración Nginx, archivos Python del backend, bloqueos y pyproject.toml. Docker recibe también los archivos de control que necesita para construir. Mantener COPY selectivo y prohibir secretos en capas, ARG o ENV de construcción. Revisar [pruebas de imágenes](F0B.md). No compartir salidas completas de inspect o config, que pueden incluir variables de ejecución. Restringir acceso al daemon y al archivo .env.
+El contexto Docker permite la configuración Nginx, archivos Python del backend, bloqueos, pyproject.toml y los dos manifiestos npm de tools/api. En producción se excluyen Swagger y las rutas de documentación. DRF exige identidad por defecto. Las sondas públicas omiten diagnósticos internos. Docker recibe también los archivos de control que necesita para construir. Mantener COPY selectivo y prohibir secretos en capas, ARG o ENV de construcción. Revisar [pruebas de imágenes](F0B.md). No compartir salidas completas de inspect o config, que pueden incluir variables de ejecución. Restringir acceso al daemon y al archivo .env.
 
 Mailpit sin autenticación se limita a loopback y a una red de desarrollo. Usar solo correo sintético. Eliminar esa red de cualquier despliegue externo. Redis queda en la red data sin publicación. La separación lógica de bases no proporciona aislamiento de seguridad.
 

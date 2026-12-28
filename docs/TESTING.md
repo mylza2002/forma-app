@@ -17,4 +17,6 @@ Get-Content docs/references/SHA256SUMS -Encoding UTF8 | ForEach-Object {
 
 Esperar solo los tres originales versionados, exclusión activa del manifiesto, hashes sin errores, 33 reglas y 48 pantallas. Una clonación pública carece del manifiesto privado.
 
+[F0d](F0D.md) incorpora recuperación HTTP y verificación del contrato con `python tools/api/contract.py`.
+
 F0c utiliza pytest, pytest-django y PostgreSQL real, nunca SQLite. Ver [ejecución](F0C.md). Incorporar factory_boy al necesitar fábricas de dominio. Cobertura global backend ≥85 % y servicios críticos 100 %. Hypothesis para movimientos, aislamiento por rol, inmutabilidad y migraciones reversibles. Desde F0e Vitest y Testing Library con objetivo inicial 85 % funcional. Playwright para flujos críticos y k6 para carga. Sin pruebas artificiales ni umbrales reducidos.

@@ -1,6 +1,6 @@
 # FORMA
 
-FORMA será una PWA de entrenamiento personalizado para superadmin, entrenador y cliente. F0c incluye infraestructura, backend técnico y pruebas. Los tres originales se versionan sin cambios en [docs/references](docs/references/). El manifiesto local queda fuera de Git.
+FORMA será una PWA de entrenamiento personalizado para superadmin, entrenador y cliente. F0d incorpora [salud REST y contrato TypeScript](docs/API.md). Los tres originales se versionan sin cambios en [docs/references](docs/references/). El manifiesto local queda fuera de Git.
 
 ## Desarrollo en PowerShell
 
@@ -23,7 +23,7 @@ docker compose ps
 
 Si ya existe .env, conservarlo. Comprobar puertos solo antes de levantar servicios. Abrir [Mailpit](http://127.0.0.1:8026) con el puerto predeterminado. Para detener sin perder volúmenes usar `docker compose down`. Consultar [operación](docs/OPERATIONS.md) y [evidencia INF](docs/F0B.md).
 
-Para actualizar desde F0b, omitir init-local.ps1, conservar .env y ejecutar credentials.py una vez. Este paso añade las tres claves ausentes. Conservar el volumen existente. Los arranques siguientes solo requieren docker compose up -d --wait. El perfil apps reserva el frontend. Sin endpoints ni interfaz hasta las subfases correspondientes. Ver [pruebas y estado de F0c](docs/F0C.md). La medición integral corresponde a F0g.
+Para actualizar desde F0b, omitir init-local.ps1, conservar .env y ejecutar credentials.py una vez. Este paso añade las tres claves ausentes. Conservar el volumen existente. Los arranques siguientes solo requieren docker compose up -d --wait. El perfil apps reserva el frontend. Ver [validaciones de F0d](docs/F0D.md). La medición integral corresponde a F0g.
 
 - [Estado y plan](docs/PROJECT_STATUS.md)
 - [Arquitectura](docs/ARCHITECTURE.md) y [modelo](docs/DATA_MODEL.md)

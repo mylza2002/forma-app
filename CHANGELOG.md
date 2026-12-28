@@ -1,6 +1,10 @@
 # Historial
 
-## F0c · Backend en revisión
+## F0d · En revisión
+
+Salud REST, errores RFC 9457, paginación, Swagger local y tipos verificables. Sonda periódica configurable. [Resultados](docs/F0D.md).
+
+## F0c · Backend aprobado
 
 - Aprobación del cierre de F0b. Se preservó el volumen de desarrollo existente y se aplicaron permisos separados de aplicación y migración.
 - Se incorporaron los tres documentos originales al repositorio por autorización expresa. El manifiesto sigue siendo local.

@@ -1,4 +1,6 @@
-# Operación · F0c
+# Operación · F0d
+
+Consultar [salud, frecuencia de Beat y Swagger](API.md) y [comandos de verificación](F0D.md).
 
 Usar Docker Desktop en modo Linux. Validado en linux/amd64 con Compose 5.8.1, PowerShell y Python local para los verificadores. GNU Make es opcional. Seguir la [instalación inicial](../README.md). init-local.ps1 genera una clave aleatoria con creación exclusiva. Conservar el archivo al recrear servicios. Cambiar el valor en .env no cambia una contraseña ya inicializada en un volumen.
 
