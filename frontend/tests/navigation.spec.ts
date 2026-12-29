@@ -9,6 +9,18 @@ for (const [width, scheme] of [
     await page.goto("/");
     const response = await page.request.get("/api/v1/health/ready/");
     expect(response.status()).toBe(200);
+    expect(response.headers()["cache-control"]).toContain("no-store");
+    expect(response.headers()["content-security-policy"]).toContain(
+      "frame-ancestors 'none'",
+    );
+    expect(response.headers()["access-control-allow-origin"]).toBeUndefined();
+    const denied = await page.request.post("/api/v1/health/live/", {
+      headers: { Origin: "https://outside.invalid" },
+    });
+    expect(denied.status()).toBe(403);
+    expect((await denied.json()).request_id).toBe(
+      denied.headers()["x-request-id"],
+    );
     expect(response.headers()["x-request-id"]).toBeTruthy();
     const links = page.getByRole("navigation").getByRole("link");
     await expect(links).toHaveCount(3);
@@ -34,6 +46,18 @@ for (const [width, scheme] of [
   });
 }
 if (process.env.FORMA_WEB_URL) {
+  test("Políticas de Nginx y observabilidad privada", async ({ request }) => {
+    const index = await request.get("/");
+    const headers = index.headers();
+    expect(headers["content-security-policy"]).toContain("script-src 'self'");
+    expect(headers["content-security-policy"]).not.toContain("unsafe-inline");
+    expect(headers["referrer-policy"]).toBe("no-referrer");
+    expect(headers["x-frame-options"]).toBe("DENY");
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect((await request.get("/metrics")).status()).toBe(404);
+    expect(await (await request.get("/telemetry.txt")).text()).toBe("");
+  });
+
   test("PWA sin respuestas API ni navegación en caché", async ({ page }) => {
     const manifest = await (
       await page.request.get("/manifest.webmanifest")

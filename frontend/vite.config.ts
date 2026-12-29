@@ -29,6 +29,12 @@ export default defineConfig({
   ],
   server: {
     strictPort: true,
+    cors: false,
+    headers: {
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+      "X-Frame-Options": "DENY",
+    },
     proxy: {
       "/api/": {
         target: process.env.FORMA_PROXY_TARGET || "http://backend:8100",

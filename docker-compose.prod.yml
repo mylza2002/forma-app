@@ -20,6 +20,10 @@ services:
   beat: *prod
   frontend:
     build: {target: production}
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777"]
+    environment:
+      FORMA_WEB_SENTRY_DSN: ${FORMA_WEB_SENTRY_DSN:-}
     command: ["-g", "daemon off;"]
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]

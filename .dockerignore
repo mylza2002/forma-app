@@ -12,6 +12,7 @@
 !docker/
 !docker/nginx/
 !docker/nginx/nginx.conf
+!docker/nginx/start.sh
 docs/references/
 .env*
 .git/
