@@ -35,3 +35,7 @@ Tras migrar y habilitar la gestión de cuentas, un operador autorizado abrirá u
 ## Aplicación web
 
 El contexto de compilación incorpora código web, estilos, pruebas unitarias y manifiestos permitidos expresamente en .dockerignore. Excluir dependencias locales, resultados, referencias, archivos de entorno y credenciales. El navegador no guarda sesiones, cuerpos de API ni información de salud en almacenamiento persistente. Ver [política PWA](adr/0019-pwa.md). Revisar que futuros recursos estáticos de compilación nunca contengan datos personales. No publicar el entorno de demostración como aplicación autenticada.
+
+## F0f
+
+Consultar [defensa](adr/0021-defensa.md), [telemetría](adr/0022-telemetria.md) y [auditorías con riesgos residuales](F0F.md). Aplicar la [lista de despliegue de Django](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/). Producción exige clave Django independiente, host válido y contraseña de aplicación distinta con mínimo 24 caracteres y ocho caracteres diferentes. Generar credenciales aleatorias con un gestor de secretos y rotarlas en PostgreSQL y en el proveedor de configuración. Nunca pegar el resultado completo de Compose config, inspect o logs en un PR. Para Sentry mantener desactivada la recopilación de datos personales y revisar [filtrado de eventos](https://docs.sentry.io/platforms/javascript/guides/react/configuration/filtering/). Seguir el [modelo de seguridad de Prometheus](https://prometheus.io/docs/operating/security/).

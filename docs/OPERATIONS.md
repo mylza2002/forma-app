@@ -48,3 +48,7 @@ Las sondas requieren los tres servicios activos y las imágenes construidas. Usa
 Usar make provision y make migrate, equivalentes a python docker/scripts/database.py provision y python docker/scripts/database.py migrate. make seed y make shell invocan docker compose exec backend python manage.py seguido de seed_demo o shell. Ver [procedimiento](F0C.md). Nunca activar seed_demo en producción. No ejecutar down con borrado de volúmenes de desarrollo o producción.
 
 Si un servicio falla, consultar docker compose ps y revisar localmente sus logs sin compartir secretos. Comprobar conflictos de puertos y espacio de disco antes de recrear contenedores. No usar limpiezas globales. La prueba de persistencia se documenta en [F0b](F0B.md). Medir instalación desde creación de .env, construcción, arranque y migraciones y semilla explícitas hasta disponibilidad funcional en F0g. Objetivo inferior a quince minutos.
+
+## Observabilidad F0f
+
+SENTRY_DSN activa el backend y FORMA_WEB_SENTRY_DSN configura solo el navegador en Nginx. Ambos vacíos por defecto. Tras rotar recrear los procesos afectados y verificar la salud. Nunca colocar tokens de gestión en estas variables. Correlacionar X-Request-ID con el campo request_id en la salida local del backend o del proxy. No usar esos valores como etiquetas de métricas. Ver [pruebas y comandos](F0F.md).

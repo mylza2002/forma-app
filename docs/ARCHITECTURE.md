@@ -36,3 +36,7 @@ Consultar ADR [Compose](adr/0005-docker-compose.md), [redes](adr/0006-aislamient
 Solo existen apps.accounts y apps.core. La primera gestiona identidad técnica y la segunda reloj, comandos y sonda asíncrona. Las futuras apps coaches, clients, library, routines, schedule, workouts, postponements, progress, nutrition, billing, notifications y audit se crearán con sus dominios.
 
 Los modelos declaran restricciones persistentes. Los managers resuelven construcción y normalización de usuarios. Los servicios concentran reglas, validan entradas y coordinan escrituras con transaction.atomic. Distinguir ValidationError de IntegrityError y capturar la segunda fuera del bloque atómico. Definir excepciones de dominio cuando exista un caso concreto. No usar señales para reglas. Publicar tareas después del commit, aplicar idempotencia y probar restricciones directamente en PostgreSQL. Ver [decisiones de procesos](adr/0013-procesos.md).
+
+## Seguridad y observabilidad
+
+[Defensa por origen](adr/0021-defensa.md) y [telemetría](adr/0022-telemetria.md). El exportador privado vive en el proceso WSGI. No se añaden servicios a Compose.

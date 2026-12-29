@@ -24,3 +24,7 @@ F0c utiliza pytest, pytest-django y PostgreSQL real, nunca SQLite. Ver [ejecuci�
 ## Frontend
 
 Ver [WEB-01…07](F0E.md). Vitest y Testing Library miden líneas, funciones, ramas y sentencias con mínimo 85 % por métrica. Incluyen el código funcional de src. Se excluyen declaraciones sin ejecución y el montaje main.tsx, que se ejercita en Chromium. Playwright comprueba Vite y Nginx mediante el proxy real. La prueba de PWA requiere Nginx porque solo el build registra el worker.
+
+## F0f
+
+Las comprobaciones [SEC-01…09](F0F.md) combinan pytest con CSRF real, eventos sintéticos, navegador, análisis local de imágenes y una sonda de correlación con un marcador aleatorio. Ejecutar make security con desarrollo activo. No sustituye las suites de regresión.

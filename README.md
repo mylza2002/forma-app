@@ -2,6 +2,8 @@
 
 FORMA será una PWA de entrenamiento personalizado para superadmin, entrenador y cliente. F0d incorpora [salud REST y contrato TypeScript](docs/API.md). Los tres originales se versionan sin cambios en [docs/references](docs/references/). El manifiesto local queda fuera de Git.
 
+Ver [seguridad y observabilidad](docs/F0F.md) antes de considerar un despliegue. Hay hallazgos pendientes en las imágenes.
+
 ## Desarrollo en PowerShell
 
 Desde la raíz, con Docker Desktop en modo Linux y Python 3 disponible para las comprobaciones, ejecutar en una instalación nueva:

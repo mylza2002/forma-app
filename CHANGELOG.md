@@ -1,6 +1,10 @@
 # Historial
 
-## F0e · En revisión
+## F0f · En revisión
+
+Protección HTTP y Docker, eventos JSON, Sentry opcional, exportador Prometheus privado y pruebas de seguridad. [Resultados y riesgos de dependencias e imágenes](docs/F0F.md). Sin migraciones ni nuevas rutas de negocio.
+
+## F0e · Aprobada
 
 Estructuras de navegación, componentes, cliente HTTP tipado, PWA, proxy y séptimo servicio. [Matriz, pruebas y límites](docs/F0E.md). Sin cambios de modelo ni contrato.
 
