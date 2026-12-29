@@ -62,6 +62,10 @@ for mode in ("development", "test", "prod"):
         command = str(service.get("command", []))
         require("migrate" not in command and "seed" not in command, name)
         print(project, name, sorted(service["networks"]), [p["published"] for p in ports])
+    for name in ("backend", "beat", "worker", "frontend"):
+        require("ALL" in services[name]["cap_drop"], name + " capabilities")
+        if name != "frontend" or mode == "prod":
+            require(services[name]["read_only"] and services[name]["tmpfs"], name + " filesystem")
     target = {"development": "development", "test": "build", "prod": "production"}[mode]
     require(services["frontend"]["build"]["target"] == target, target)
     require(services["beat"]["deploy"]["replicas"] == 1, "beat")

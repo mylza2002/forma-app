@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := config
-.PHONY: config up infra-up down ps logs build verify migrate seed shell test lint provision recovery openapi check-contract
+.PHONY: security config up infra-up down ps logs build verify migrate seed shell test lint provision recovery openapi check-contract
 
 config:
 	python docker/scripts/check-config.py
@@ -29,6 +29,9 @@ openapi:
 
 check-contract:
 	python tools/api/contract.py
+
+security: config
+	python docker/scripts/verify-security.py
 
 verify: config check-contract
 	python docker/scripts/check-images.py
