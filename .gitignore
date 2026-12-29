@@ -26,3 +26,5 @@ Thumbs.db
 /FORMA*.html
 /FORMA*.pdf
 /FORMA-especificacion-tecnica.md
+/frontend/test-results/
+/frontend/playwright-report/
