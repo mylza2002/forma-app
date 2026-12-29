@@ -6,6 +6,9 @@ from rest_framework.response import Response
 from rest_framework.views import exception_handler as drf_handler
 from rest_framework.views import set_rollback
 
+from config.observability import observe
+from config.security import protect
+
 MEDIA = "application/problem+json"
 PROBLEMS = {
     400: ("bad_request", "Solicitud inválida"),
@@ -65,8 +68,8 @@ def request_context(get_response):
                     status=response.status_code,
                     content_type=MEDIA,
                 )
-            response["X-Request-ID"] = request.request_id
-            response["Cache-Control"] = "no-store"
-        return response
+        response["X-Request-ID"] = request.request_id
+        observe(request.request_id, response.status_code)
+        return protect(response, request.path_info)
 
     return middleware

@@ -54,6 +54,9 @@ def test_production(monkeypatch):
         runpy.run_module("config.settings.production")
     monkeypatch.setattr(base, "SECRET_KEY", secrets.token_hex(40))
     monkeypatch.setenv("FORMA_HSTS_POLICY", "host")
+    with pytest.raises(ImproperlyConfigured, match="Unsafe production"):
+        runpy.run_module("config.settings.production")
+    monkeypatch.setitem(base.DATABASES["default"], "PASSWORD", secrets.token_hex(32))
     config = runpy.run_module("config.settings.production")
     assert not config["DEBUG"] and config["CSRF_COOKIE_SECURE"]
     assert not config["SECURE_HSTS_PRELOAD"]

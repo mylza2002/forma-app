@@ -48,7 +48,10 @@ try:
     missing = subprocess.run(compose + production + ["env", "-u", "DJANGO_SECRET_KEY", "python", "manage.py", "check"], capture_output=True)
     if not missing.returncode or b"Missing DJANGO_SECRET_KEY" not in missing.stderr:
         raise RuntimeError("Expected fail-closed production secret check")
-    production += ["python", "-c", "import secrets,os,sys;os.environ['DJANGO_SECRET_KEY']=secrets.token_hex(48);os.execvp('python',['python','manage.py',*sys.argv[1:]])"]
+    weak = subprocess.run(compose + production + ["python", "-c", "import os,secrets;os.environ['DJANGO_SECRET_KEY']=secrets.token_hex(48);import config.settings.production"], capture_output=True)
+    if not weak.returncode or b"Unsafe production database credential" not in weak.stderr:
+        raise RuntimeError("Weak production password guard")
+    production += ["python", "-c", "import secrets,os,sys;os.environ['DJANGO_SECRET_KEY']=secrets.token_hex(48);os.environ['FORMA_DB_PASSWORD']=secrets.token_hex(24);os.execvp('python',['python','manage.py',*sys.argv[1:]])"]
     dc(*production, "check", "--deploy", "--fail-level", "WARNING")
     dc(*production, "shell", "-c", """
 import os
@@ -60,6 +63,11 @@ for path in ('/api/schema/', '/api/docs/', '/api/docs/assets/swagger-ui.css'):
     assert client.get(path, secure=True).status_code == 404, path
 assert client.get('/api/v1/health/live/', secure=True).status_code == 200
 assert not settings.API_DOCS_ENABLED
+assert settings.CSRF_COOKIE_SECURE and settings.SESSION_COOKIE_SECURE
+assert not settings.DEBUG
+assert client.get('/api/v1/health/live/').status_code == 301
+assert client.get('/api/v1/health/live/', HTTP_X_FORWARDED_PROTO='https').status_code == 200
+print('Production cookies and TLS OK')
 os.environ.pop('FORMA_PROBE_SECONDS', None)
 assert not database_schedule('production')
 print('Production routes closed OK')

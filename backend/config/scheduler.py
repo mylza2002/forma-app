@@ -1,4 +1,5 @@
 import fcntl
+import json
 from pathlib import Path
 
 from celery.beat import PersistentScheduler
@@ -14,7 +15,7 @@ class SingletonScheduler(PersistentScheduler):
         super().setup_schedule()
         if "check-database" in self.schedule:
             count = self.schedule["check-database"].total_run_count
-            print(f"Persisted dispatch count: {count}", flush=True)
+            print(json.dumps({"event": "beat", "dispatch_count": count}), flush=True)
 
     def tick(self, *args, **kwargs):
         delay = super().tick(*args, **kwargs)

@@ -75,7 +75,7 @@ django("cache.delete('probe:latest');print('ok')")
 verify("probe:latest")
 output("up", "-d", "--no-deps", "--force-recreate", "--wait", "beat")
 logs = output("logs", "--no-color", "beat")
-if not re.search(r"Persisted dispatch count: [1-9]", logs):
+if not re.search(r'"dispatch_count": [1-9]', logs):
     raise RuntimeError("Beat did not recover its schedule")
 print("Beat restored schedule", flush=True)
 verify("probe:" + publish())

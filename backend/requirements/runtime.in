@@ -5,3 +5,5 @@ psycopg[binary]>=3.2,<4
 celery[redis]>=5.5,<6
 gunicorn
 argon2-cffi
+django-prometheus
+sentry-sdk>=2,<3

@@ -2,6 +2,7 @@ import os
 
 from django.core.exceptions import ImproperlyConfigured
 
+from config.observability import configure_sentry
 from config.schedule import database_schedule
 
 
@@ -29,6 +30,7 @@ MIDDLEWARE = [
     "apps.core.api.errors.request_context",
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "config.security.api_csrf",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -91,3 +93,34 @@ SPECTACULAR_SETTINGS = {
     "SWAGGER_UI_FAVICON_HREF": "",
     "SWAGGER_UI_SETTINGS": {"validatorUrl": None, "persistAuthorization": False},
 }
+
+CSRF_COOKIE_HTTPONLY = True
+CSRF_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+SECURE_REFERRER_POLICY = "no-referrer"
+X_FRAME_OPTIONS = "DENY"
+CELERY_WORKER_HIJACK_ROOT_LOGGER = False
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"safe": {"()": "config.observability.JsonFormatter"}},
+    "handlers": {"safe": {"class": "logging.StreamHandler", "formatter": "safe"}},
+    "root": {"handlers": ["safe"], "level": "INFO"},
+    "loggers": {
+        name: {
+            "handlers": ["safe"],
+            "level": "INFO" if name == "forma" else "WARNING",
+            "propagate": False,
+        }
+        for name in (
+            "django",
+            "django.server",
+            "gunicorn.error",
+            "gunicorn.access",
+            "forma",
+            "celery",
+        )
+    },
+}
+configure_sentry(os.environ.get("SENTRY_DSN", "").strip())

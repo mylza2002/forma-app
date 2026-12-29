@@ -20,6 +20,9 @@ if (
     or CACHES["default"]["LOCATION"] != "redis://redis:6379/1"
 ):
     raise ImproperlyConfigured("Expected private Redis endpoints")
+password = str(DATABASES["default"]["PASSWORD"])
+if len(password) < 24 or len(set(password)) < 8 or password == SECRET_KEY:
+    raise ImproperlyConfigured("Unsafe production database credential")
 SECURE_SSL_REDIRECT = True
 policy = required("FORMA_HSTS_POLICY")
 if policy not in {"host", "preload"}:
