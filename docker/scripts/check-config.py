@@ -15,7 +15,7 @@ def require(ok, label):
 for mode in ("development", "test", "prod"):
     dev = mode == "development"
     project = "forma" if dev else "forma-" + mode
-    args = ["docker", "compose", "-p", project, "--profile", "apps"]
+    args = ["docker", "compose", "-p", project]
     env = dict(os.environ, FORMA_PROD_DB_NAME="validation", FORMA_PROD_SECRET_KEY="validation", FORMA_PROD_HOSTS="example.invalid",
                FORMA_PROD_DB_PASSWORD="validation-only", FORMA_PROD_ADMIN_PASSWORD="synthetic-only", FORMA_PROD_HSTS_POLICY="host")
     if not dev:

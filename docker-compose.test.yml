@@ -21,3 +21,4 @@ services:
   frontend:
     build: {target: build}
     command: [npm, test]
+    healthcheck: {disable: true}

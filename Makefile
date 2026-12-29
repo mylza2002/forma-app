@@ -20,7 +20,7 @@ logs:
 	docker compose logs -f
 
 build:
-	docker compose --profile apps build backend frontend
+	docker compose build backend frontend
 	docker build -f Dockerfile.frontend --target build -t forma-build:foundation .
 	docker build -f Dockerfile.frontend --target production -t forma-proxy:foundation .
 
@@ -35,12 +35,14 @@ verify: config check-contract
 	docker run --rm forma-proxy:foundation -t
 
 test: check-contract
+	docker compose run --rm --no-deps frontend npm test
 	python docker/scripts/test-backend.py
 
 recovery:
 	python docker/scripts/test-backend.py --recovery
 
 lint:
+	docker compose run --rm --no-deps frontend npm run lint
 	git diff --check
 	python docker/scripts/check-config.py
 	docker build -q -f Dockerfile.backend --target test -t forma-lint:f0c .

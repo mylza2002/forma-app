@@ -24,7 +24,7 @@ for _ in range(10):
 else: raise RuntimeError('mailpit')
 '@
 foreach ($service in 'backend','worker','beat') {
-    $probe | docker compose -p forma --profile apps run --rm -T --no-deps --name "forma-probe-$service" --entrypoint python $service - $service
+    $probe | docker compose -p forma run --rm -T --no-deps --name "forma-probe-$service" --entrypoint python $service - $service
     if ($LASTEXITCODE) { throw $service }
 }
 $db = docker inspect -f '{{.NetworkSettings.Networks.forma_data.IPAddress}}' (docker compose -p forma ps -q db)
@@ -50,5 +50,5 @@ const net = require('node:net');
     console.log('Frontend direct IP blocked', port)
   }
 })()
-'@ | docker compose -p forma --profile apps run --rm -T --no-deps --entrypoint node frontend - $db $redis
+'@ | docker compose -p forma run --rm -T --no-deps --entrypoint node frontend - $db $redis
 if ($LASTEXITCODE) { throw 'frontend' }
