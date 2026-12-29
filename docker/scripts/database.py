@@ -9,7 +9,7 @@ action = sys.argv[1]
 compose = ["docker", "compose"]
 config = json.loads(
     subprocess.check_output(
-        compose + ["--profile", "apps", "config", "--format", "json"]
+        compose + ["config", "--format", "json"]
     )
 )
 admin = config["services"]["db"]["environment"]

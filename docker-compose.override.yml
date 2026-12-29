@@ -29,7 +29,11 @@ services:
   frontend:
     ports: ["127.0.0.1:${FORMA_FRONTEND_PORT:-5175}:5173"]
   mailpit:
-    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    image: ${COMPOSE_PROJECT_NAME}-mailpit:patched
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      target: mailpit
     user: "10001:10001"
     networks: [mail]
     ports: ["127.0.0.1:${FORMA_MAILPIT_PORT:-8026}:8025"]

@@ -3,15 +3,16 @@ import collections
 import json
 import os
 import subprocess
-import tempfile
 import sys
+import tempfile
 from pathlib import Path
 
 grype = os.environ.get("GRYPE_BIN", "grype")
 env = dict(os.environ, GRYPE_DB_AUTO_UPDATE="false", GRYPE_CHECK_FOR_APP_UPDATE="false")
 subprocess.run([grype, "db", "status"], check=True, env=env)
 images = ["db","redis","mailpit","forma-runtime:f0f","forma-python:foundation","forma-frontend:foundation","forma-build:foundation","forma-proxy:foundation"]
-for name in sys.argv[1:] or images:
+blocked = False
+for name in [x for x in sys.argv[1:] if x != "--gate"] or images:
     if name not in images:
         raise ValueError("Only FORMA images allowed")
     ref = name
@@ -27,5 +28,10 @@ for name in sys.argv[1:] or images:
     print(dict(collections.Counter(m["vulnerability"]["severity"] for m in matches)),flush=True)
     for severity in ["Critical","High"]:
         issues={m["artifact"]["name"]+":"+m["vulnerability"]["id"]+":"+m["vulnerability"]["fix"]["state"] for m in matches if m["vulnerability"]["severity"]==severity}
+        if issues:
+            blocked = True
         available = sorted(item for item in issues if item.endswith(":fixed"))
         print(severity,len(issues),"with fix",len(available),*(available[:5] or sorted(issues)[:3]),flush=True)
+
+if blocked and "--gate" in sys.argv:
+    sys.exit("Critical/high findings require remediation or explicit authorization")

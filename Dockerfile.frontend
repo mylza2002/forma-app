@@ -12,7 +12,13 @@ FROM base AS development
 FROM base AS build
 
 RUN npm run build
+FROM axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721 AS mailpit
+USER root
+RUN apk add --no-cache --upgrade busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 apk-tools=3.0.15-r0 libapk=3.0.15-r0
+USER 10001:10001
+
 FROM nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS production
+RUN apk add --no-cache --upgrade busybox=1.37.0-r35 busybox-binsh=1.37.0-r35 ssl_client=1.37.0-r35 zlib=1.4-r0 apk-tools=3.0.15-r0 libapk=3.0.15-r0
 COPY docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /srv/forma/dist /srv/forma/dist
 COPY docker/nginx/start.sh /srv/forma/start.sh
