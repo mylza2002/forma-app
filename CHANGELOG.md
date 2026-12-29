@@ -1,5 +1,9 @@
 # Historial
 
+## F0e · En revisión
+
+Estructuras de navegación, componentes, cliente HTTP tipado, PWA, proxy y séptimo servicio. [Matriz, pruebas y límites](docs/F0E.md). Sin cambios de modelo ni contrato.
+
 ## F0d · Aprobada tras verificar API-01…20
 
 Salud REST, errores RFC 9457, paginación, Swagger local y tipos verificables. Sonda periódica configurable. [Resultados](docs/F0D.md).

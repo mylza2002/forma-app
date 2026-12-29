@@ -1,14 +1,16 @@
-# Operación · F0d
+# Operación · F0e
 
 Consultar [salud, frecuencia de Beat y Swagger](API.md) y [comandos de verificación](F0D.md).
 
 Usar Docker Desktop en modo Linux. Validado en linux/amd64 con Compose 5.8.1, PowerShell y Python local para los verificadores. GNU Make es opcional. Seguir la [instalación inicial](../README.md). init-local.ps1 genera una clave aleatoria con creación exclusiva. Conservar el archivo al recrear servicios. Cambiar el valor en .env no cambia una contraseña ya inicializada en un volumen.
 
+Ver [validación web](F0E.md). Vite recibe /api/ en 5175. Recrear frontend con `docker compose up -d --build --wait frontend` tras editar archivos locales.
+
 ## Ambientes
 
 | Proyecto | Selección | Recursos |
 |---|---|---|
-| forma | docker-compose.yml y override automático | db, redis, mailpit, backend, worker y beat. apps añade solo frontend. |
+| forma | docker-compose.yml y override automático | db, redis, mailpit, backend, worker, beat y frontend. |
 | forma-test | -p forma-test -f docker-compose.yml -f docker-compose.test.yml | Datos sintéticos y volúmenes propios, sin puertos ni correo externo. |
 | forma-prod | -p forma-prod -f docker-compose.yml -f docker-compose.prod.yml | Sin Mailpit, Vite, bind mounts ni puertos host. Nginx interno 8080. |
 
@@ -33,7 +35,7 @@ En desarrollo reservar 127.0.0.1:5175 para Vite y 127.0.0.1:8026 para Mailpit. S
 | make lint | git diff --check, check-config.py y análisis en imagen test |
 
 ```powershell
-docker compose --profile apps build backend frontend
+docker compose build backend frontend
 docker build -f Dockerfile.frontend --target build -t forma-build:foundation .
 docker build -f Dockerfile.frontend --target production -t forma-proxy:foundation .
 python docker/scripts/check-images.py

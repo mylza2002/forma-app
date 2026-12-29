@@ -1,4 +1,4 @@
-# Estado · F0a–F0d cerradas, F0e en curso
+# Estado · F0a–F0d cerradas, F0e en revisión
 
 Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-foundations y PR #1 en borrador. Por autorización posterior se versionan los tres originales de docs/references/ sin cambios. Solo el manifiesto permanece privado. Continúan pendientes 33 BR, 48 pantallas, API de negocio y CI. Ver [decisiones pendientes](OPEN_QUESTIONS.md).
 
@@ -16,4 +16,4 @@ F0b cerrada por aprobación expresa. Se conserva la [evidencia original](F0B.md)
 
 F0c ejecutada con seis servicios saludables, usuario mínimo, roles de base de datos, migración, 19 pruebas y 87,02 % de cobertura. Consultar [BE-01…18](F0C.md) y ADR 0011–0014. Cierre aprobado.
 
-[F0d](F0D.md) implementada con 32 pruebas y cobertura del 91,54 %. Cierre aprobado tras verificar API-13…20. [F0e](F0E.md) autorizada. F0e cubrirá frontend y F0g integración completa. F1 exige cierre formal de F0.
+[F0d](F0D.md) implementada con 35 pruebas y cobertura del 91,52 %. Cierre aprobado tras verificar API-13…20. [F0e](F0E.md) ejecutada con siete servicios saludables, ocho pruebas unitarias web y cinco ejecuciones Playwright. Sin pantallas funcionales nuevas. Pendiente aprobación para F0f (seguridad y observabilidad), incluido revisar la cadena de compilación de Workbox. F0g cubrirá integración completa. F1 exige cierre formal de F0.

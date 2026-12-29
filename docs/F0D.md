@@ -44,7 +44,7 @@ F0e requiere aprobación para iniciar React, Vite, Tailwind, TanStack Query y PW
 
 ## Condición de cierre adicional
 
-API-01…20 superadas. Cierre aprobado. Regresión con `python docker/scripts/test-backend.py --recovery` en forma-ci-16cc4ac7b6b7. Se ejecutaron las 32 pruebas anteriores y tres nuevas en tests/test_api.py (test_wire_types, test_stable_pages, test_url_inventory). Producción bloqueó las rutas de documentación. `python tools/api/contract.py` dos veces sin diferencias. API-16 ahora ordena por clave primaria al faltar orden, desempata por esa clave y rechaza orden aleatorio. Las listas en memoria conservan el orden de entrada.
+API-01…20 superadas. Cierre aprobado. Regresión con `python docker/scripts/test-backend.py --recovery` en forma-ci-16cc4ac7b6b7. La repetición de `python docker/scripts/test-backend.py` dio 35 aprobadas, cobertura 91,52 % (342 instrucciones, 29 sin cubrir), Ruff, Black y mypy correctos. Se ejecutaron las 32 pruebas anteriores y tres nuevas en tests/test_api.py (test_wire_types, test_stable_pages, test_url_inventory). Producción bloqueó las rutas de documentación. `python tools/api/contract.py` dos veces sin diferencias. API-16 ahora ordena por clave primaria al faltar orden, desempata por esa clave y rechaza orden aleatorio. Las listas en memoria conservan el orden de entrada.
 
 |ID|Criterio|Resultado observado|Estado|
 |---|---|---|---|

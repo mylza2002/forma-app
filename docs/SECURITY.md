@@ -31,3 +31,7 @@ El rol de producto SUPERADMIN no implica is_staff ni is_superuser. Reservar el c
 En producción exigir FORMA_PROD_HSTS_POLICY. Elegir host para limitar HSTS al host durante 3600 segundos. Django advierte W005 y W021 en ese caso. Elegir preload solo tras verificar TLS permanente de todos los subdominios y autorizar el alcance de un año. El encabezado no inscribe automáticamente ningún dominio. La prueba estricta usa example.invalid. Nunca exponer Gunicorn fuera de un proxy confiable.
 
 Tras migrar y habilitar la gestión de cuentas, un operador autorizado abrirá una consola privada del backend en el ambiente verificado. El titular ejecutará createsuperuser de forma interactiva con correo individual y contraseña única de gestor seguro, sin argumentos secretos ni contraseñas compartidas. Verificar rol SUPERADMIN, acceso, registro de auditoría y cierre de consola. Nunca usar semillas para crear acceso productivo. Validar este procedimiento antes de habilitarlo.
+
+## Aplicación web
+
+El contexto de compilación incorpora código web, estilos, pruebas unitarias y manifiestos permitidos expresamente en .dockerignore. Excluir dependencias locales, resultados, referencias, archivos de entorno y credenciales. El navegador no guarda sesiones, cuerpos de API ni información de salud en almacenamiento persistente. Ver [política PWA](adr/0019-pwa.md). Revisar que futuros recursos estáticos de compilación nunca contengan datos personales. No publicar el entorno de demostración como aplicación autenticada.

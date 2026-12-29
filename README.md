@@ -12,7 +12,7 @@ python docker/scripts/credentials.py
 ./docker/scripts/check-ports.ps1
 python docker/scripts/check-config.py
 docker compose up -d --wait db redis mailpit
-docker compose build backend
+docker compose build backend frontend
 python docker/scripts/database.py provision
 python docker/scripts/database.py migrate
 docker compose up -d --wait
@@ -23,7 +23,7 @@ docker compose ps
 
 Si ya existe .env, conservarlo. Comprobar puertos solo antes de levantar servicios. Abrir [Mailpit](http://127.0.0.1:8026) con el puerto predeterminado. Para detener sin perder volúmenes usar `docker compose down`. Consultar [operación](docs/OPERATIONS.md) y [evidencia INF](docs/F0B.md).
 
-Para actualizar desde F0b, omitir init-local.ps1, conservar .env y ejecutar credentials.py una vez. Este paso añade las tres claves ausentes. Conservar el volumen existente. Los arranques siguientes solo requieren docker compose up -d --wait. El perfil apps reserva el frontend. Ver [validaciones de F0d](docs/F0D.md). La medición integral corresponde a F0g.
+Para actualizar desde F0b, omitir init-local.ps1, conservar .env y ejecutar credentials.py una vez. Este paso añade las tres claves ausentes. Conservar el volumen existente. Los arranques siguientes solo requieren docker compose up -d --wait. Abrir http://127.0.0.1:5175 para recorrer las tres estructuras sin autenticación. Ver [F0e](docs/F0E.md). Ver [validaciones de F0d](docs/F0D.md). La medición integral corresponde a F0g.
 
 - [Estado y plan](docs/PROJECT_STATUS.md)
 - [Arquitectura](docs/ARCHITECTURE.md) y [modelo](docs/DATA_MODEL.md)

@@ -1,0 +1,5 @@
+# 0020 · Resolución del frontend
+
+Aceptado en F0e. Se usa npm 11.21.3, la versión de la imagen Node 24.24.0, tras un fallo interno de npm 10.9.3 al resolver los pares de Vitest. Dos plugins de Rollup exigían pluginutils ^5.6.0, ausente en la consulta del registro. Se fijaron node-resolve 16.0.3 y replace 6.0.3 dentro de los rangos de Workbox. Revisar los overrides al actualizar Workbox. Antes de publicar, ejecutar npm ci desde frontend y repetir pruebas en Linux y Windows. La instalación temporal errónea de undefined 0.1.0 se retiró antes de generar el bloqueo definitivo y ejecutar npm ci.
+
+La auditoría completa atribuyó cuatro avisos moderados a la cadena de glob y minimatch de workbox-build. No se forzó la degradación del plugin de PWA ni una versión mayor de glob fuera del intervalo compatible. Las pruebas de resolución de otras versiones de glob no encontraron las versiones transitivas requeridas de minipass o minimatch. La generación opera solo sobre patrones fijos del build. Revisar esta cadena en F0f antes del despliegue. No distribuir node_modules con Nginx.
