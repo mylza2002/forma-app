@@ -1,6 +1,6 @@
 # Historial
 
-## F0f · En revisión
+## F0f · Aprobada, SEC-08 pendiente de F0g
 
 Protección HTTP y Docker, eventos JSON, Sentry opcional, exportador Prometheus privado y pruebas de seguridad. [Resultados y riesgos de dependencias e imágenes](docs/F0F.md). Sin migraciones ni nuevas rutas de negocio.
 

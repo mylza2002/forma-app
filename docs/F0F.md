@@ -29,7 +29,7 @@ Validar con pruebas reales antes de cerrar. Mantener siete servicios, arquitectu
 |SEC-05|[Prueba web](../frontend/tests/privacy.test.tsx) y pruebas Django con sustitutos de transporte e inicialización. SDK sentry-sdk 2.78.0 y @sentry/browser 10.78.3. Se comprobó configuración vacía, DSN sintética y rechazo de formato inválido. Sin credenciales ni envío real.|Superada|
 |SEC-06|django-prometheus 2.5.0 escucha en 127.0.0.1:9100 dentro del backend. La sonda leyó forma_http_responses_total sin UUID ni marcador. Conexión rechazada desde frontend. /metrics devolvió 404 en Nginx.|Superada|
 |SEC-07|Inspección de Cache Storage después de dos consultas a la API con worker activo. Solo rutas estáticas de la lista permitida. Configuración de telemetría con no-store. No hay sesiones reales en esta fase.|Superada|
-|SEC-08|Se ejecutaron auditorías de bloqueos e imágenes. Ver hallazgos pendientes debajo.|Ejecutada con hallazgos|
+|SEC-08|Se ejecutaron auditorías de bloqueos e imágenes. Ver hallazgos pendientes debajo.|Pendiente de remediación y validación en F0g|
 |SEC-09|38 pruebas backend, cobertura 92,58 % (418 instrucciones, 31 sin cubrir). 10 Vitest, líneas 98,38 %, ramas 97,05 %, funciones 96,66 %, sentencias 98,48 %. Playwright 2 en Vite y 4 en Nginx. Ruff, Black, mypy, ESLint, Prettier, TypeScript y build correctos. Sin servicios críticos de negocio implementados a los que aplicar 100 %. Sin cambios de modelos ni de contrato.|Superada|
 
 ### PowerShell desde la raíz

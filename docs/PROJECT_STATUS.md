@@ -1,4 +1,4 @@
-# Estado · F0a–F0e cerradas, F0f en revisión
+# Estado · F0a–F0e cerradas, F0f aprobada con SEC-08 pendiente, F0g en curso
 
 Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-foundations y PR #1 en borrador. Por autorización posterior se versionan los tres originales de docs/references/ sin cambios. Solo el manifiesto permanece privado. Continúan pendientes 33 BR, 48 pantallas, API de negocio y CI. Ver [decisiones pendientes](OPEN_QUESTIONS.md).
 
