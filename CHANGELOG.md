@@ -1,5 +1,9 @@
 # Historial
 
+## F0g.1 · Remediación de imágenes
+
+[Análisis por CVE](docs/F0G1.md), validación de PostgreSQL 16.16 en tres distribuciones y etapa Bookworm sin gosu. Sin migraciones ni modificación del volumen existente. Cierre bloqueado.
+
 ## F0g · Cierre bloqueado
 
 CI, controles de publicación, instalación aislada, recuperación y actualización de imágenes. [Matriz y hallazgos pendientes](docs/F0G.md). SEC-08 sigue abierto. Sin cambios de negocio ni migraciones.
