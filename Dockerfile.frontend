@@ -1,10 +1,13 @@
 FROM node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS base
-RUN apk add --no-cache --upgrade busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 apk-tools=3.0.15-r0 libapk=3.0.15-r0
+RUN apk add --no-cache --upgrade busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 musl=1.2.6-r9 musl-utils=1.2.6-r9 apk-tools=3.0.15-r0 libapk=3.0.15-r0
 WORKDIR /srv/forma
 RUN chown node:node /srv/forma
 USER node
 COPY --chown=node:node frontend/package*.json ./
 RUN --mount=type=cache,target=/home/node/.npm,uid=1000,gid=1000 npm ci --no-fund --no-audit
+USER root
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+USER node
 COPY --chown=node:node frontend/index.html frontend/tsconfig.json frontend/vite.config.ts frontend/eslint.config.js frontend/.prettierignore ./
 COPY --chown=node:node frontend/src ./src
 COPY --chown=node:node frontend/public ./public
@@ -12,14 +15,14 @@ COPY --chown=node:node frontend/tests ./tests
 FROM base AS development
 FROM base AS build
 
-RUN npm run build
+RUN node --run build
 FROM axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721 AS mailpit
 USER root
-RUN apk add --no-cache --upgrade busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 apk-tools=3.0.15-r0 libapk=3.0.15-r0
+RUN apk add --no-cache --upgrade busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 musl=1.2.6-r9 musl-utils=1.2.6-r9 apk-tools=3.0.15-r0 libapk=3.0.15-r0
 USER 10001:10001
 
 FROM nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS production
-RUN apk add --no-cache --upgrade busybox=1.37.0-r35 busybox-binsh=1.37.0-r35 ssl_client=1.37.0-r35 zlib=1.4-r0 apk-tools=3.0.15-r0 libapk=3.0.15-r0
+RUN apk add --no-cache --upgrade busybox=1.37.0-r35 busybox-binsh=1.37.0-r35 ssl_client=1.37.0-r35 musl=1.2.6-r5 musl-utils=1.2.6-r5 zlib=1.4-r0 apk-tools=3.0.15-r0 libapk=3.0.15-r0
 COPY docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /srv/forma/dist /srv/forma/dist
 COPY docker/nginx/start.sh /srv/forma/start.sh

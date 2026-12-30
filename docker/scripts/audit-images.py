@@ -17,14 +17,24 @@ for name in [x for x in sys.argv[1:] if x != "--gate"] or images:
         raise ValueError("Only FORMA images allowed")
     ref = name
     if ":" not in name:
-        ref = subprocess.check_output(["docker","compose","-p","forma","images","-q",name],text=True).strip()
+        container = subprocess.check_output(["docker","compose","-p","forma","ps","-q",name],text=True).strip()
+        ref = subprocess.check_output(["docker","inspect","--format","{{.Config.Image}}",container],text=True).strip()
+        running = subprocess.check_output(["docker","inspect","--format","{{.Image}}",container],text=True).strip()
     digest = subprocess.check_output(["docker","image","inspect","--format","{{.Id}}",ref],text=True).strip()
+    if ":" not in name and running != digest:
+        raise RuntimeError("Running image differs from built image: "+name)
     print(name,digest,flush=True)
     with tempfile.TemporaryDirectory(prefix="forma-scan-") as folder:
         archive=Path(folder)/"image.tar"
         subprocess.run(["docker","image","save","-o",str(archive),digest],check=True)
         data=subprocess.check_output([grype,"docker-archive:image.tar","-o","json"],cwd=folder,env=env)
         matches=json.loads(data)["matches"]
+    details = set()
+    for match in matches:
+        vuln, pkg = match["vulnerability"], match["artifact"]
+        if vuln["severity"] in ("Critical","High") and vuln["fix"]["state"]=="fixed":
+            details.add((pkg["name"],pkg["version"],tuple(vuln["fix"]["versions"])))
+    print("Package versions and fixes",sorted(details),flush=True)
     print(dict(collections.Counter(m["vulnerability"]["severity"] for m in matches)),flush=True)
     for severity in ["Critical","High"]:
         issues={m["artifact"]["name"]+":"+m["vulnerability"]["id"]+":"+m["vulnerability"]["fix"]["state"] for m in matches if m["vulnerability"]["severity"]==severity}

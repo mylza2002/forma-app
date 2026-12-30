@@ -35,7 +35,7 @@ services:
       retries: 12
 
   redis:
-    image: forma-redis:8.2.13-alpine3.22-r1
+    image: ${COMPOSE_PROJECT_NAME}-redis:8.2.13-alpine3.22-r1
     pull_policy: never
     build:
       context: .
@@ -96,7 +96,7 @@ services:
       dockerfile: Dockerfile.frontend
       target: development
     cap_drop: [ALL]
-    command: [npm, run, dev, --, --host, 0.0.0.0]
+    command: [node, --run, dev, --, --host, 0.0.0.0]
     networks: [app]
     security_opt: [no-new-privileges:true]
 

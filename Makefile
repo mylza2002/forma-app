@@ -8,6 +8,7 @@ up:
 	docker compose up -d --build --wait
 
 infra-up:
+	docker compose build redis mailpit
 	docker compose up -d --wait db redis mailpit
 
 down:
@@ -38,14 +39,14 @@ verify: config check-contract
 	docker run --rm forma-proxy:foundation -t
 
 test: check-contract
-	docker compose run --rm --no-deps frontend npm test
+	docker compose run --rm --no-deps frontend node --run test
 	python docker/scripts/test-backend.py
 
 recovery:
 	python docker/scripts/test-backend.py --recovery
 
 lint:
-	docker compose run --rm --no-deps frontend npm run lint
+	docker compose run --rm --no-deps frontend node --run lint
 	git diff --check
 	python docker/scripts/check-config.py
 	docker build -q -f Dockerfile.backend --target test -t forma-lint:f0c .

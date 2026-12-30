@@ -20,5 +20,5 @@ services:
   beat: *test
   frontend:
     build: {target: build}
-    command: [npm, test]
+    command: [node, --run, test]
     healthcheck: {disable: true}
