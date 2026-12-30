@@ -19,3 +19,7 @@ F0c ejecutada con seis servicios saludables, usuario mínimo, roles de base de d
 [F0d](F0D.md) implementada con 35 pruebas y cobertura del 91,52 %. Cierre aprobado tras verificar API-13…20. [F0e](F0E.md) ejecutada con siete servicios saludables, ocho pruebas unitarias web y cinco ejecuciones Playwright. Sin pantallas funcionales nuevas. Cierre aprobado. [F0f](F0F.md) implementada. 38 pruebas backend, 10 Vitest y 6 Playwright aprobadas. Siete servicios saludables. Pendientes hallazgos de imágenes y Workbox, dominio y HSTS. F0f aprobada con SEC-08 pendiente. [F0g](F0G.md) autorizada. Bloquean el cierre la auditoría de imágenes y la validación de CI. F1 exige cierre formal de F0.
 
 [F0g.1](F0G1.md) autorizada para validación y remediación. SEC-08, CI-01 y CI-05 bloqueados. Sin cierre, merge, aceptación de riesgos ni F1. Candidatos probados exclusivamente en volúmenes desechables.
+
+## Punto de reanudación · F0g
+
+Última intervención autorizada dentro de F0g. Consultar [cierre](F0G.md), [VEX y vigencia](SECURITY.md) y el estado del [PR 1](https://github.com/mylza2002/forma-app/pull/1) para la punta de la rama. Si la ejecución está incompleta verificar primero su resultado. No repetir extensiones. Pendiente decisión conjunta sobre riesgo temporal de desarrollo, cierre condicionado, merge e inicio de F1. Sin aprobación explícita no activar la variable, fusionar ni empezar funciones. Producción bloqueada.

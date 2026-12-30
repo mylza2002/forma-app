@@ -1,5 +1,9 @@
 # Historial
 
+## F0g · Propuesta definitiva de desarrollo
+
+Inventario OpenVEX, decisión temporal pendiente, pruebas de caducidad y reevaluación automática. Se mantiene el control estricto de producción. [Condiciones de cierre](docs/F0G.md).
+
 ## F0g.1 · Remediación de imágenes
 
 [Análisis por CVE](docs/F0G1.md), validación de PostgreSQL 16.16 en tres distribuciones y etapa Bookworm sin gosu. Sin migraciones ni modificación del volumen existente. Cierre bloqueado.
