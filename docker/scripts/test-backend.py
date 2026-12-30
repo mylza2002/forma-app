@@ -30,7 +30,7 @@ for resource in ("volume", "network"):
         raise RuntimeError("Unexpected existing resources")
 
 try:
-    dc("build", "-q", "backend")
+    dc("build", "-q", "redis", "backend")
     dc("up", "-d", "--wait", "db", "redis")
     database("provision")
     database("provision")

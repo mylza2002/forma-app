@@ -1,4 +1,5 @@
-FROM node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS base
+FROM node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS base
+RUN apk add --no-cache --upgrade busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 apk-tools=3.0.15-r0 libapk=3.0.15-r0
 WORKDIR /srv/forma
 RUN chown node:node /srv/forma
 USER node

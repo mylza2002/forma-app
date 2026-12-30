@@ -20,7 +20,7 @@ logs:
 	docker compose logs -f
 
 build:
-	docker compose build backend frontend
+	docker compose build redis mailpit backend frontend
 	docker build -f Dockerfile.frontend --target build -t forma-build:foundation .
 	docker build -f Dockerfile.frontend --target production -t forma-proxy:foundation .
 

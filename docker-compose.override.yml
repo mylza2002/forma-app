@@ -30,6 +30,7 @@ services:
     ports: ["127.0.0.1:${FORMA_FRONTEND_PORT:-5175}:5173"]
   mailpit:
     image: ${COMPOSE_PROJECT_NAME}-mailpit:patched
+    pull_policy: never
     build:
       context: .
       dockerfile: Dockerfile.frontend

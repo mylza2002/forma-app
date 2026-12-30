@@ -35,7 +35,12 @@ services:
       retries: 12
 
   redis:
-    image: redis:8.2.13-bookworm@sha256:af882a19a8c1a631440473ac3442aa399d0c3440a8f2634e74f3e8926d8038a8
+    image: forma-redis:8.2.13-alpine3.22-r1
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      target: redis
     networks: [data]
     volumes: [redis_data:/data]
     mem_limit: 512m
