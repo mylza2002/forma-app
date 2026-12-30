@@ -41,7 +41,7 @@ for name in [x for x in sys.argv[1:] if x != "--gate"] or images:
         if issues:
             blocked = True
         available = sorted(item for item in issues if item.endswith(":fixed"))
-        print(severity,len(issues),"with fix",len(available),*(available[:5] or sorted(issues)[:3]),flush=True)
+        print(severity,len(issues),"with fix",len(available),*sorted(issues),flush=True)
 
 if blocked and "--gate" in sys.argv:
     sys.exit("Critical/high findings require remediation or explicit authorization")
