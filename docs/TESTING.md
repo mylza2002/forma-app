@@ -28,3 +28,7 @@ Ver [WEB-01…07](F0E.md). Vitest y Testing Library miden líneas, funciones, ra
 ## F0f
 
 Las comprobaciones [SEC-01…09](F0F.md) combinan pytest con CSRF real, eventos sintéticos, navegador, análisis local de imágenes y una sonda de correlación con un marcador aleatorio. Ejecutar make security con desarrollo activo. No sustituye las suites de regresión.
+
+## Regresión de fase 0
+
+Ejecutar desde la raíz los comandos de [F0g](F0G.md). Las condiciones de cada trabajo se conservan en [Actions](../.github/workflows/forma.yml). Usar la ejecución de la revisión examinada. Un éxito anterior no sustituye una comprobación fallida en esa revisión.

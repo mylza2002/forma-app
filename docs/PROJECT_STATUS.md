@@ -1,6 +1,6 @@
 # Estado · F0a–F0e cerradas, F0f aprobada con SEC-08 pendiente, F0g en curso
 
-Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-foundations y PR #1 en borrador. Por autorización posterior se versionan los tres originales de docs/references/ sin cambios. Solo el manifiesto permanece privado. Continúan pendientes 33 BR, 48 pantallas, API de negocio y CI. Ver [decisiones pendientes](OPEN_QUESTIONS.md).
+Repositorio público mylza2002/forma-app, main protegida, rama chore/phase-0-foundations y PR #1 en borrador. Por autorización posterior se versionan los tres originales de docs/references/ sin cambios. Solo el manifiesto permanece privado. Continúan pendientes 33 BR, 48 pantallas, API de negocio y validación final de CI. Ver [decisiones pendientes](OPEN_QUESTIONS.md).
 
 | Subfase y commit previsto | Alcance | Aceptación y pruebas | Documentación |
 |---|---|---|---|
@@ -16,4 +16,4 @@ F0b cerrada por aprobación expresa. Se conserva la [evidencia original](F0B.md)
 
 F0c ejecutada con seis servicios saludables, usuario mínimo, roles de base de datos, migración, 19 pruebas y 87,02 % de cobertura. Consultar [BE-01…18](F0C.md) y ADR 0011–0014. Cierre aprobado.
 
-[F0d](F0D.md) implementada con 35 pruebas y cobertura del 91,52 %. Cierre aprobado tras verificar API-13…20. [F0e](F0E.md) ejecutada con siete servicios saludables, ocho pruebas unitarias web y cinco ejecuciones Playwright. Sin pantallas funcionales nuevas. Cierre aprobado. [F0f](F0F.md) implementada. 38 pruebas backend, 10 Vitest y 6 Playwright aprobadas. Siete servicios saludables. Pendientes hallazgos de imágenes y Workbox, dominio y HSTS. Esperar aprobación de F0f y autorización de F0g. F0g cubrirá integración completa. F1 exige cierre formal de F0.
+[F0d](F0D.md) implementada con 35 pruebas y cobertura del 91,52 %. Cierre aprobado tras verificar API-13…20. [F0e](F0E.md) ejecutada con siete servicios saludables, ocho pruebas unitarias web y cinco ejecuciones Playwright. Sin pantallas funcionales nuevas. Cierre aprobado. [F0f](F0F.md) implementada. 38 pruebas backend, 10 Vitest y 6 Playwright aprobadas. Siete servicios saludables. Pendientes hallazgos de imágenes y Workbox, dominio y HSTS. F0f aprobada con SEC-08 pendiente. [F0g](F0G.md) autorizada. Bloquean el cierre la auditoría de imágenes y la validación de CI. F1 exige cierre formal de F0.

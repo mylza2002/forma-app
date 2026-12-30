@@ -1,5 +1,9 @@
 # Historial
 
+## F0g · Cierre bloqueado
+
+CI, controles de publicación, instalación aislada, recuperación y actualización de imágenes. [Matriz y hallazgos pendientes](docs/F0G.md). SEC-08 sigue abierto. Sin cambios de negocio ni migraciones.
+
 ## F0f · Aprobada, SEC-08 pendiente de F0g
 
 Protección HTTP y Docker, eventos JSON, Sentry opcional, exportador Prometheus privado y pruebas de seguridad. [Resultados y riesgos de dependencias e imágenes](docs/F0F.md). Sin migraciones ni nuevas rutas de negocio.

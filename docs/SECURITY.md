@@ -39,3 +39,7 @@ El contexto de compilación incorpora código web, estilos, pruebas unitarias y 
 ## F0f
 
 Consultar [defensa](adr/0021-defensa.md), [telemetría](adr/0022-telemetria.md) y [auditorías con riesgos residuales](F0F.md). Aplicar la [lista de despliegue de Django](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/). Producción exige clave Django independiente, host válido y contraseña de aplicación distinta con mínimo 24 caracteres y ocho caracteres diferentes. Generar credenciales aleatorias con un gestor de secretos y rotarlas en PostgreSQL y en el proveedor de configuración. Nunca pegar el resultado completo de Compose config, inspect o logs en un PR. Para Sentry mantener desactivada la recopilación de datos personales y revisar [filtrado de eventos](https://docs.sentry.io/platforms/javascript/guides/react/configuration/filtering/). Seguir el [modelo de seguridad de Prometheus](https://prometheus.io/docs/operating/security/).
+
+## Publicación y auditoría
+
+Instalar los [hooks](../CONTRIBUTING.md) en cada clon. Un push a un repositorio público expone inmediatamente el contenido. Actions detecta incidencias después de publicar. Ante una filtración revocar el secreto, avisar al responsable y acordar saneamiento. No publicar evidencias con valores sensibles. Ver [política](adr/0023-ci.md), [imágenes](adr/0024-imagenes.md) y [riesgos abiertos](F0G.md). HSTS definitivo sigue condicionado al dominio y al alojamiento.

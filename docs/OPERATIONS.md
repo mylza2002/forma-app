@@ -23,7 +23,7 @@ En desarrollo reservar 127.0.0.1:5175 para Vite y 127.0.0.1:8026 para Mailpit. S
 | Make | PowerShell |
 |---|---|
 | make config | python docker/scripts/check-config.py |
-| make infra-up | docker compose up -d --wait db redis mailpit |
+| make infra-up | docker compose build redis mailpit y docker compose up -d --wait db redis mailpit |
 | make ps | docker compose ps |
 | make logs | docker compose logs -f |
 | make down | docker compose down |
@@ -35,7 +35,7 @@ En desarrollo reservar 127.0.0.1:5175 para Vite y 127.0.0.1:8026 para Mailpit. S
 | make lint | git diff --check, check-config.py y análisis en imagen test |
 
 ```powershell
-docker compose build backend frontend
+docker compose build redis mailpit backend frontend
 docker build -f Dockerfile.frontend --target build -t forma-build:foundation .
 docker build -f Dockerfile.frontend --target production -t forma-proxy:foundation .
 python docker/scripts/check-images.py
