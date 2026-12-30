@@ -43,3 +43,27 @@ Consultar [defensa](adr/0021-defensa.md), [telemetría](adr/0022-telemetria.md) 
 ## Publicación y auditoría
 
 Instalar los [hooks](../CONTRIBUTING.md) en cada clon. Un push a un repositorio público expone inmediatamente el contenido. Actions detecta incidencias después de publicar. Ante una filtración revocar el secreto, avisar al responsable y acordar saneamiento. No publicar evidencias con valores sensibles. Ver [política](adr/0023-ci.md), [imágenes](adr/0024-imagenes.md) y [riesgos abiertos](F0G.md). HSTS definitivo sigue condicionado al dominio y al alojamiento.
+
+## Decisión temporal de desarrollo en F0g
+
+[OpenVEX](forma.vex.json) documenta exposición y no concede permisos. El inventario de [vex.py](../docker/scripts/vex.py) comprende 176 combinaciones imagen, paquete, versión, CVE y severidad. Las [136 de PostgreSQL](F0G1.csv) conservan el [análisis individual](F0G1.md). Entre las 55 CVE distintas, 50 se tratan conservadoramente como afectadas, 2 en investigación y 3 fuera de la ruta de ejecución verificada. No se filtra ninguna de Grype.
+
+- CVE-2026-157324 implica inyección de variables en [BusyBox httpd con CGI](https://nvd.nist.gov/vuln/detail/CVE-2026-157324). Ninguno de los siete servicios ejecuta ese servidor. Revisar si se incorpora CGI.
+- CVE-2026-120664 puede afectar la validación de certificados con extensiones RFC 3779 inválidas. Limitar conexiones y autoridades de confianza. No procesar cadenas aportadas por usuarios.
+- CVE-2026-156562 afecta deserialización de conjuntos vectoriales en Redis. Impedir importaciones RDB ajenas, conservar la red privada y restringir productores de tareas. Posible corrupción de memoria.
+- CVE-2026-154739 y CVE-2026-154740 afectan SQLite FTS5. La biblioteca acompaña a Python, sin base SQLite en FORMA. No habilitar índices ni importar bases externas.
+- En PostgreSQL permanecen riesgos de corrupción de memoria, denegación de servicio y ejecución de código condicionados a las rutas enumeradas en F0G1. No ejecutar SQL ni restauraciones de procedencia desconocida. Solo datos sintéticos en desarrollo y pruebas.
+
+La revisión de APK no encontró actualizaciones para los paquetes afectados. Se mantienen los bloqueos y auditorías de Python, npm y Workbox. Se requiere revisión inmediata si aparece un parche, cambia la exposición o se sospecha explotación.
+
+### Activación solo tras aprobación expresa del titular
+
+Propuesta limitada a desarrollo local y pruebas aisladas desde 2026-12-30 hasta 2027-01-29 00:00 UTC exclusivo, sin renovación tácita. Responsable de aceptación y revocación, propietario del repositorio. Registrar aprobación en PR 1 y configurar la variable de repositorio FORMA_DEV_VEX_APPROVAL con la huella impresa por el trabajo de integración tras revisar el diff. No es un secreto. Eliminarla y repetir CI para revocar. Reejecutar desde una nueva ejecución de PR si GitHub conserva variables antiguas. La huella cubre Dockerfiles, Compose, matriz, VEX, política, escáner y workflow. El control compara también cada versión y severidad real. No permite nuevos hallazgos altos o críticos, versiones distintas ni correcciones detectadas. Una excepción requiere nueva revisión tras cualquier cambio de alcance. Revisar modificaciones de CI antes de aprobar cada PR.
+
+El workflow evalúa PR, push a main y revisión diaria a las 08:17 UTC tras llegar a la rama por defecto. Mientras esté en borrador solo hay reevaluación en cambios del PR. La ejecución manual y el comando de producción siempre usan --gate, sin consultar la autorización. Exigir ejecución manual verde del SHA de lanzamiento antes de desplegar. No existe despliegue automático. Mantener bloqueada producción ante cualquier alerta crítica o alta, fallo de auditoría o HSTS pendiente.
+
+~~~powershell
+python docker/scripts/test_vex.py
+python docker/scripts/audit-images.py --development
+python docker/scripts/audit-images.py --gate
+~~~

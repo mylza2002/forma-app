@@ -93,3 +93,13 @@ SEC-08, CI-01 y CI-05 bloqueados. Sin cierre de F0g ni de Fase 0, merge o F1. PR
 - IMG-05 repetir auditorías, regresión y Actions. Sin rebajar umbrales, excepciones injustificadas ni aceptar riesgos altos o críticos sin autorización expresa. Recomendar tratamiento de riesgos abiertos.
 
 [Evidencias F0g.1 y matriz individual](F0G1.md). Se mantiene el bloqueo de SEC-08, CI-01 y CI-05.
+
+## Condiciones definitivas de cierre dentro de F0g
+
+Antes de implementar se registra la autorización para completar VEX, corregir lo compatible y reevaluar automáticamente sin nuevas subfases. Separar desarrollo de producción. Mantener las auditorías y el bloqueo estricto de producción. Proponer una aceptación temporal, limitada y revocable para desarrollo con impacto y mitigación de los riesgos sin solución. Entregar requisitos, riesgos, condiciones de merge del PR 1, viabilidad de F1 y límites de producción en una decisión conjunta. No hay todavía aceptación, cierre, merge ni inicio de F1.
+
+## Propuesta definitiva
+
+Regresión e instalación en [Actions](https://github.com/mylza2002/forma-app/actions/workflows/forma.yml), evidencia de la revisión publicada en [PR 1](https://github.com/mylza2002/forma-app/pull/1). Ver [política](SECURITY.md). CI-02/03/04/06/07/08/09 cuentan con evidencia de ejecución, con la auditoría de imágenes tratada por separado. SEC-08, CI-01 y CI-05 siguen bloqueados hasta aceptación y nueva ejecución satisfactoria para desarrollo. Producción exige resolver su auditoría estricta independientemente del cierre de desarrollo.
+
+Una sola decisión puede aprobar la política temporal, condicionar el cierre de F0g y F0 de desarrollo a cinco trabajos verdes en la punta y autorizar iniciar F1 tras ese cierre. Antes del merge exigir publication, install, backend, frontend e integration como controles obligatorios de main, confirmar sincronización y revisión del PR y obtener autorización expresa de merge. Conservar el PR en borrador hasta esa decisión. F1 abarca cuentas, invitaciones, autenticación segura, suspensión, gestión de usuarios y valoración mínima conforme al contrato. Sin datos reales ni despliegue de producción.
