@@ -81,3 +81,15 @@ La base del 29 indicaba una crítica y ocho altas con posible solución en Postg
 Se retira curl de Nginx y se amplía el listado de cada ejecución a todos los identificadores altos y críticos. Revisar el registro de la punta para decidir por paquete, versión y exposición. Se recomienda evaluar otra base PostgreSQL 16 sobre recursos aislados, revisar avisos del distribuidor y repetir Grype con catálogo actualizado. No hay excepciones concedidas. Permanecen bloqueados SEC-08, CI-05 y CI-01. El resultado final de la punta se enlaza en el PR para evitar generar otra revisión por documentar su propio identificador.
 
 Tras retirar curl, Grype local del 29 registró 0 críticos y 0 altos en Nginx f8e052c9721d. Playwright volvió a pasar 2/2 y 4/4, con los siete servicios saludables.
+
+## F0g.1 autorizada · criterios previos
+
+SEC-08, CI-01 y CI-05 bloqueados. Sin cierre de F0g ni de Fase 0, merge o F1. PR 1 en borrador. No tocar finanzas ni eliminar o reinicializar almacenamiento persistente.
+
+- IMG-01 reconstruir los 14 pares críticos y 122 altos de PostgreSQL por CVE, imagen, paquete, versión, aplicabilidad, impacto, corrección, mitigación y riesgo residual.
+- IMG-02 contrastar Grype con Trivy y avisos oficiales. Distinguir duplicados y falsos positivos solo con evidencia.
+- IMG-03 evaluar variantes oficiales PostgreSQL 16 sin cambiar stack ni versiones mayores. Priorizar seguridad, compatibilidad y estabilidad. Registrar versiones, digests y ADR.
+- IMG-04 probar extensiones, migraciones, permisos, persistencia, recuperación y compatibilidad en recursos desechables.
+- IMG-05 repetir auditorías, regresión y Actions. Sin rebajar umbrales, excepciones injustificadas ni aceptar riesgos altos o críticos sin autorización expresa. Recomendar tratamiento de riesgos abiertos.
+
+[Evidencias F0g.1 y matriz individual](F0G1.md). Se mantiene el bloqueo de SEC-08, CI-01 y CI-05.
