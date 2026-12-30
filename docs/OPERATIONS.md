@@ -23,7 +23,7 @@ En desarrollo reservar 127.0.0.1:5175 para Vite y 127.0.0.1:8026 para Mailpit. S
 | Make | PowerShell |
 |---|---|
 | make config | python docker/scripts/check-config.py |
-| make infra-up | docker compose build redis mailpit y docker compose up -d --wait db redis mailpit |
+| make infra-up | docker compose build db redis mailpit y docker compose up -d --wait db redis mailpit |
 | make ps | docker compose ps |
 | make logs | docker compose logs -f |
 | make down | docker compose down |
@@ -35,7 +35,7 @@ En desarrollo reservar 127.0.0.1:5175 para Vite y 127.0.0.1:8026 para Mailpit. S
 | make lint | git diff --check, check-config.py y análisis en imagen test |
 
 ```powershell
-docker compose build redis mailpit backend frontend
+docker compose build db redis mailpit backend frontend
 docker build -f Dockerfile.frontend --target build -t forma-build:foundation .
 docker build -f Dockerfile.frontend --target production -t forma-proxy:foundation .
 python docker/scripts/check-images.py
@@ -52,3 +52,7 @@ Si un servicio falla, consultar docker compose ps y revisar localmente sus logs 
 ## Observabilidad F0f
 
 SENTRY_DSN activa el backend y FORMA_WEB_SENTRY_DSN configura solo el navegador en Nginx. Ambos vacíos por defecto. Tras rotar recrear los procesos afectados y verificar la salud. Nunca colocar tokens de gestión en estas variables. Correlacionar X-Request-ID con el campo request_id en la salida local del backend o del proxy. No usar esos valores como etiquetas de métricas. Ver [pruebas y comandos](F0F.md).
+
+### PostgreSQL sin privilegios iniciales
+
+Desde F0g.1 construir db en cada ambiente antes de iniciar servicios. En una instalación existente, antes de sustituir el contenedor verificar respaldo y ejecutar `docker compose exec -T --user postgres db sh -ec 'test -w "$PGDATA" && test -r "$PGDATA/PG_VERSION" && test -w /var/run/postgresql'`. Si falla, detener la actualización y revisar propietario y ACL. No eliminar el volumen. Las pruebas con variantes solo se realizan con el ejecutor desechable de [F0g.1](F0G1.md).

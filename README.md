@@ -13,7 +13,7 @@ Desde la raíz, con Docker Desktop en modo Linux y Python 3 disponible para las 
 python docker/scripts/credentials.py
 ./docker/scripts/check-ports.ps1
 python docker/scripts/check-config.py
-docker compose build redis mailpit
+docker compose build db redis mailpit
 docker compose up -d --wait db redis mailpit
 docker compose build backend frontend
 python docker/scripts/database.py provision

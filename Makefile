@@ -8,7 +8,7 @@ up:
 	docker compose up -d --build --wait
 
 infra-up:
-	docker compose build redis mailpit
+	docker compose build db redis mailpit
 	docker compose up -d --wait db redis mailpit
 
 down:
@@ -21,7 +21,7 @@ logs:
 	docker compose logs -f
 
 build:
-	docker compose build redis mailpit backend frontend
+	docker compose build db redis mailpit backend frontend
 	docker build -f Dockerfile.frontend --target build -t forma-build:foundation .
 	docker build -f Dockerfile.frontend --target production -t forma-proxy:foundation .
 

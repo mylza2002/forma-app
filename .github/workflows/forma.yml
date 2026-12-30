@@ -103,7 +103,7 @@ jobs:
         run: |
           pwsh -File docker/scripts/init-local.ps1
           python3 docker/scripts/credentials.py
-          docker compose build redis mailpit
+          docker compose build db redis mailpit
           docker compose up -d --wait db redis mailpit
           make build
           docker build -f Dockerfile.backend --target runtime -t forma-runtime:f0f .

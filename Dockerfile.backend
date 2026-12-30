@@ -1,3 +1,7 @@
+FROM postgres:16.16-bookworm@sha256:13549a9e842d6c688c77087e518976f54fa998fb961eeb642e9f86ff0af27caa AS database
+RUN rm /usr/local/bin/gosu
+USER postgres
+
 FROM redis:8.2.13-alpine3.22@sha256:c2f846a0f0768d6b8049518442de3de14b71e07e12a1450fcb2573602ac0dcf3 AS redis
 RUN apk add --no-cache --upgrade busybox=1.37.0-r24 busybox-binsh=1.37.0-r24 ssl_client=1.37.0-r24 musl=1.2.5-r14 musl-utils=1.2.5-r14 apk-tools=2.14.15-r0 libapk2=2.14.15-r0
 

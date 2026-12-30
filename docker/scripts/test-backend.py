@@ -10,6 +10,19 @@ project = "forma-ci-" + secrets.token_hex(6)
 print("Disposable project:", project, flush=True)
 os.environ.update(COMPOSE_PROJECT_NAME=project, COMPOSE_PATH_SEPARATOR=os.pathsep,
                   COMPOSE_FILE=os.pathsep.join(["docker-compose.yml", "docker-compose.test.yml"]))
+variants = {
+    "trixie": "8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084",
+    "alpine": "e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93",
+}
+variant = None
+if "--variant" in sys.argv:
+    import tempfile
+    variant = sys.argv[sys.argv.index("--variant") + 1]
+    digest = variants[variant]
+    folder = tempfile.TemporaryDirectory(prefix=project)
+    override = Path(folder.name) / "candidate.yml"
+    override.write_text(f"services:\n  db:\n    build: !reset null\n    pull_policy: missing\n    image: postgres:16.16-{variant}@sha256:{digest}\n")
+    os.environ["COMPOSE_FILE"] += os.pathsep + str(override)
 compose = ["docker", "compose", "-p", project]
 run = ["run", "-T", "--no-deps", "--rm"]
 manage = run + ["backend", "python", "manage.py"]
@@ -30,7 +43,7 @@ for resource in ("volume", "network"):
         raise RuntimeError("Unexpected existing resources")
 
 try:
-    dc("build", "-q", "redis", "backend")
+    dc("build", "-q", *([] if variant else ["db"]), "redis", "backend")
     dc("up", "-d", "--wait", "db", "redis")
     database("provision")
     database("provision")
@@ -41,6 +54,22 @@ try:
     database("migrate")
     database("migrate", "accounts", "zero")
     database("migrate")
+    if variant:
+        def query(sql):
+            return subprocess.check_output(compose + [
+                "exec", "-T", "db", "psql", "-XAtq", "-v", "ON_ERROR_STOP=1",
+                "-U", "forma_test", "-d", "forma_test", "-c", sql
+            ], text=True).strip()
+
+        print(variant, query("SELECT version(),datcollate,similarity('forma','forma') FROM pg_database WHERE datname=current_database()"))
+        marker = secrets.token_hex(16)
+        query(f"CREATE TABLE probe(id text); INSERT INTO probe VALUES ('{marker}')")
+        old = subprocess.check_output(compose + ["ps", "-q", "db"])
+        dc("up", "-d", "--force-recreate", "--no-deps", "--wait", "db")
+        if old == subprocess.check_output(compose + ["ps", "-q", "db"]) or query("SELECT id FROM probe") != marker:
+            raise RuntimeError("Candidate persistence failed")
+        print("Candidate persistence OK")
+        query("DROP TABLE probe")
     dc(*manage, "check")
     dc(*manage, "makemigrations", "--check", "--dry-run")
     dc(*manage, "health", "ready")

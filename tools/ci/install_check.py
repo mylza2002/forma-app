@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory(prefix=project) as tmp:
     if model["name"]!=project or not all(item["name"].startswith(project+"_") for section in ("volumes","networks") for item in model[section].values()):
         raise RuntimeError("Unsafe cleanup target")
     try:
-        dc("build","-q","redis","mailpit")
+        dc("build","-q","db","redis","mailpit")
         dc("up","-d","--wait","db","redis","mailpit")
         dc("build","-q","backend","frontend")
         for action in ("provision","migrate"):
