@@ -4,6 +4,8 @@ on:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    - cron: '17 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -117,11 +119,19 @@ jobs:
         run: |
           (cd frontend && npm ci && npx playwright install --with-deps chromium)
           pwsh -File docker/scripts/verify-web.ps1
-      - name: Block critical and high vulnerabilities
+      - name: Test VEX policy
+        run: python3 docker/scripts/test_vex.py
+      - name: Audit images and enforce environment policy
+        env:
+          FORMA_DEV_VEX_APPROVAL: ${{ vars.FORMA_DEV_VEX_APPROVAL }}
         run: |
           curl -fsSL https://github.com/anchore/grype/releases/download/v0.124.0/grype_0.124.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/grype.tgz"
           echo "eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe  $RUNNER_TEMP/grype.tgz" | sha256sum -c
           tar -xzf "$RUNNER_TEMP/grype.tgz" -C "$RUNNER_TEMP" grype
           export GRYPE_BIN="$RUNNER_TEMP/grype"
           "$GRYPE_BIN" db update
-          python3 docker/scripts/audit-images.py --gate
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            python3 docker/scripts/audit-images.py --gate
+          else
+            python3 docker/scripts/audit-images.py --development
+          fi
