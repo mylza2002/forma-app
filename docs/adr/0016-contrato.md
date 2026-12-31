@@ -1,0 +1,3 @@
+# 0016 · Generación del contrato
+
+Aceptado en F0d. Generar desde drf-spectacular sin servidor activo. Usar una etapa Node aislada con npm ci --ignore-scripts, openapi-typescript 7.13.0, TypeScript 5.9.3 y swagger-ui-dist 5.36.0. Copiar solo JS y CSS de Swagger en desarrollo y pruebas. Evitar CDN y validadores externos. Versionar esquema y declaraciones juntos. Comparar bytes y compilar en modo estricto para detectar deriva. Actualizar el bloqueo desde tools/api con npm.cmd install --package-lock-only --ignore-scripts y verificar con npm.cmd ci --ignore-scripts. La CI de F0g deberá ejecutar check-contract.

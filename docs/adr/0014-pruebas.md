@@ -1,0 +1,3 @@
+# 0014 · Pruebas desechables con rol de aplicación
+
+Aceptado en F0c. Dar CREATEDB al usuario web para que pytest genere bases ocultaría errores de permisos. El ejecutor crea un proyecto Compose nuevo con nombre aleatorio, credenciales sintéticas, PostgreSQL y Redis aislados. Provisiona y migra antes de pytest. El fixture de sesión exige entorno test, nombre de base, rol y marcador del proyecto. Django revierte las transacciones de pruebas. El ejecutor borra únicamente los recursos desechables de ese proyecto al salir. El coste de inicialización se acepta para probar migraciones y aislamiento reales.

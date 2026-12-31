@@ -1,0 +1,7 @@
+# 0010 · Redis compartido y planificación única
+
+Aceptado en F0b. Una instancia por ambiente, base lógica 0 para broker y 1 para caché con TTL y claves por dominio. Sin resultados Celery persistidos por defecto. Las bases comparten memoria, AOF y disponibilidad. Prohibir FLUSHALL. Reservar 512 MiB al contenedor y limitar Redis a 256 MiB con noeviction. Las escrituras pueden fallar al alcanzar el límite. Alertar al 75 %, controlar crecimiento y tratar errores de publicación de forma explícita.
+
+AOF con fsync everysec y volumen propio. Al reiniciar se reproduce el registro. Una caída abrupta puede perder aproximadamente el último segundo de escrituras. El límite del contenedor y fallos de disco también pueden interrumpir el servicio. No prometer entrega exactamente una vez. Conservar hechos de negocio en PostgreSQL y reconciliar publicaciones pendientes. En F0c verificar reconexión, reintentos acotados con espera exponencial y dispersión, idempotencia, confirmación tardía solo para tareas seguras y tiempo de visibilidad superior al trabajo máximo. Registrar fallos definitivos sin payload sensible.
+
+Beat usará un único proceso con estado en volumen propio, sin beat embebido en worker. No escalar el programador. Detener el anterior antes de reemplazarlo y validar exclusión en F0c. Separar instancias si la caché requiere expulsión, compite por memoria, eleva la latencia de cola o exige otro ciclo de recuperación o permisos.

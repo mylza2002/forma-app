@@ -1,0 +1,114 @@
+name: forma
+
+x-python: &python
+  image: ${COMPOSE_PROJECT_NAME}-python:foundation
+  build:
+    context: .
+    dockerfile: Dockerfile.backend
+    target: runtime
+  environment:
+    FORMA_DB_USER: forma_app
+    FORMA_DB_HOST: db
+    FORMA_DB_PORT: "5432"
+    CELERY_BROKER_URL: redis://redis:6379/0
+    FORMA_CACHE_URL: redis://redis:6379/1
+    SENTRY_DSN: ${SENTRY_DSN:-}
+  networks: [app, data]
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  cap_drop: [ALL]
+  tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777"]
+
+services:
+  db:
+    command: [postgres, -c, log_min_error_statement=panic, -c, log_parameter_max_length_on_error=0, -c, log_error_verbosity=terse]
+    image: ${COMPOSE_PROJECT_NAME}-postgres:16.16-bookworm-r1
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      target: database
+    networks: [data]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  redis:
+    image: ${COMPOSE_PROJECT_NAME}-redis:8.2.13-alpine3.22-r1
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      target: redis
+    networks: [data]
+    volumes: [redis_data:/data]
+    mem_limit: 512m
+    command: [redis-server, --appendonly, "yes", --appendfsync, everysec, --maxmemory, 256mb, --maxmemory-policy, noeviction]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    <<: *python
+    healthcheck:
+      test: ["CMD", "python", "manage.py", "health", "web"]
+      interval: 15s
+      timeout: 10s
+      start_period: 20s
+      retries: 4
+    command: [gunicorn, config.wsgi:application, --bind, "0.0.0.0:8100"]
+
+  worker:
+    <<: *python
+    healthcheck:
+      test: ["CMD", "python", "manage.py", "health", "worker"]
+      interval: 15s
+      timeout: 10s
+      start_period: 20s
+      retries: 4
+    command: [celery, -A, config.celery, worker, --concurrency=2, --loglevel=INFO]
+
+  beat:
+    <<: *python
+    healthcheck:
+      test: ["CMD", "python", "manage.py", "health", "beat"]
+      interval: 15s
+      timeout: 10s
+      start_period: 20s
+      retries: 4
+    networks: [data, app]
+    deploy: {replicas: 1}
+    command: [celery, -A, config.celery, beat, --pidfile=/tmp/beat.pid, --scheduler=config.scheduler:SingletonScheduler, --schedule=/var/lib/forma/beat/schedule, --loglevel=INFO]
+    volumes: [beat_data:/var/lib/forma/beat]
+
+  frontend:
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    image: ${COMPOSE_PROJECT_NAME}-frontend:foundation
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      target: development
+    cap_drop: [ALL]
+    command: [node, --run, dev, --, --host, 0.0.0.0]
+    networks: [app]
+    security_opt: [no-new-privileges:true]
+
+networks:
+  app: {}
+  data: {internal: true}
+volumes:
+  postgres_data: {}
+  redis_data: {}
+  beat_data: {}

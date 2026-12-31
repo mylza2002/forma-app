@@ -1,0 +1,48 @@
+x-db: &db
+  FORMA_ENV: development
+  FORMA_PROBE_SECONDS: ${FORMA_PROBE_SECONDS:-15}
+  FORMA_DB_NAME: ${FORMA_DB_NAME:?run init-local.ps1}
+  FORMA_DB_PASSWORD: ${FORMA_APP_PASSWORD:?run credentials.py}
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?run credentials.py}
+
+x-dev: &dev
+  build: {target: development}
+  environment:
+    <<: *db
+    EMAIL_HOST: mailpit
+    EMAIL_PORT: "1025"
+  networks: [mail]
+  depends_on:
+    mailpit: {condition: service_healthy}
+
+services:
+  db:
+    environment:
+      POSTGRES_DB: ${FORMA_DB_NAME:?required}
+      POSTGRES_USER: ${FORMA_DB_USER:?required}
+      POSTGRES_PASSWORD: ${FORMA_DB_PASSWORD:?required}
+  backend: *dev
+  worker: *dev
+  beat:
+    build: {target: development}
+    environment: *db
+  frontend:
+    ports: ["127.0.0.1:${FORMA_FRONTEND_PORT:-5175}:5173"]
+  mailpit:
+    image: ${COMPOSE_PROJECT_NAME}-mailpit:patched
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      target: mailpit
+    user: "10001:10001"
+    networks: [mail]
+    ports: ["127.0.0.1:${FORMA_MAILPIT_PORT:-8026}:8025"]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+networks:
+  mail: {}

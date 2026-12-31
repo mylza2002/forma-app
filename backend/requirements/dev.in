@@ -1,0 +1,8 @@
+-c runtime.txt
+pip-tools
+pytest
+pytest-django
+pytest-cov
+ruff
+black
+mypy

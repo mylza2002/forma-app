@@ -1,0 +1,1970 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:forma:vex:20261230",
+  "author": "FORMA",
+  "timestamp": "2026-12-30T17:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2023-2953",
+        "name": "CVE-2023-2953"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libldap-2.5-0@2.5.13%2Bdfsg-5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2025-13151",
+        "name": "CVE-2025-13151"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libtasn1-6@4.19.0-2%2Bdeb12u1"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2025-69720",
+        "name": "CVE-2025-69720"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libncursesw6@6.4-4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libtinfo6@6.4-4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/ncurses-base@6.4-4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/ncurses-bin@6.4-4"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2025-7458",
+        "name": "CVE-2025-7458"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libsqlite3-0@3.40.1-2%2Bdeb12u2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-102010",
+        "name": "CVE-2026-102010"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/gcc-12-base@12.2.0-14%2Bdeb12u1"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgcc-s1@12.2.0-14%2Bdeb12u1"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libstdc++6@12.2.0-14%2Bdeb12u1"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-107493",
+        "name": "CVE-2026-107493"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.0.22-1~deb12u2"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl@3.0.22-1~deb12u2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-107496",
+        "name": "CVE-2026-107496"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.0.22-1~deb12u2"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl@3.0.22-1~deb12u2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-107778",
+        "name": "CVE-2026-107778"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-111423",
+        "name": "CVE-2026-111423"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "status_notes": "Debian and upstream ranges differ."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-112314",
+        "name": "CVE-2026-112314"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-112320",
+        "name": "CVE-2026-112320"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-112321",
+        "name": "CVE-2026-112321"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-112322",
+        "name": "CVE-2026-112322"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-112323",
+        "name": "CVE-2026-112323"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-11824",
+        "name": "CVE-2026-11824"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libsqlite3-0@3.40.1-2%2Bdeb12u2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-119079",
+        "name": "CVE-2026-119079"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-119373",
+        "name": "CVE-2026-119373"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libsqlite3-0@3.40.1-2%2Bdeb12u2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-119379",
+        "name": "CVE-2026-119379"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libsqlite3-0@3.40.1-2%2Bdeb12u2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-119586",
+        "name": "CVE-2026-119586"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libsqlite3-0@3.40.1-2%2Bdeb12u2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "SQLite shell absent from PostgreSQL image."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-120664",
+        "name": "CVE-2026-120664"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.0.22-1~deb12u2"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl@3.0.22-1~deb12u2"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:redis",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:redis",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libcrypto3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:mailpit",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:mailpit",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libcrypto3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-runtime:f0f",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-runtime:f0f",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libcrypto3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-python:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-python:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libcrypto3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-frontend:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-frontend:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libcrypto3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-build:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-build:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libcrypto3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-proxy:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.5.10-r0"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-proxy:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libcrypto3@3.5.10-r0"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-137326",
+        "name": "CVE-2026-137326"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libicu72@72.1-3%2Bdeb12u1"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-137717",
+        "name": "CVE-2026-137717"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-144713",
+        "name": "CVE-2026-144713"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-144714",
+        "name": "CVE-2026-144714"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-144715",
+        "name": "CVE-2026-144715"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgssapi-krb5-2@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libk5crypto3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5-3@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libkrb5support0@1.20.1-2%2Bdeb12u5"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-146837",
+        "name": "CVE-2026-146837"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-bin@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-l10n@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc6@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/locales@2.36-9%2Bdeb12u15"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-146838",
+        "name": "CVE-2026-146838"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-bin@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-l10n@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc6@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/locales@2.36-9%2Bdeb12u15"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-148636",
+        "name": "CVE-2026-148636"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libperl5.36@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl-base@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl-modules-5.36@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-151128",
+        "name": "CVE-2026-151128"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libperl5.36@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl-base@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl-modules-5.36@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-151129",
+        "name": "CVE-2026-151129"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libperl5.36@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl-base@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl-modules-5.36@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-154197",
+        "name": "CVE-2026-154197"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libcryptsetup12@2%3A2.6.1-4~deb12u2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-154739",
+        "name": "CVE-2026-154739"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libsqlite3-0@3.40.1-2%2Bdeb12u2"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-runtime:f0f",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/sqlite-libs@3.54.1-r2"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-python:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/sqlite-libs@3.54.1-r2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-154740",
+        "name": "CVE-2026-154740"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libsqlite3-0@3.40.1-2%2Bdeb12u2"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-runtime:f0f",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/sqlite-libs@3.54.1-r2"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-python:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/sqlite-libs@3.54.1-r2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-156562",
+        "name": "CVE-2026-156562"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:redis",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/redis@8.2.13"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-157324",
+        "name": "CVE-2026-157324"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:redis",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox@1.37.0-r24"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:redis",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox-binsh@1.37.0-r24"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:redis",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/ssl_client@1.37.0-r24"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:mailpit",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:mailpit",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox-binsh@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:mailpit",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/ssl_client@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-runtime:f0f",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-runtime:f0f",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox-binsh@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-runtime:f0f",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/ssl_client@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-python:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-python:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox-binsh@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-python:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/ssl_client@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-frontend:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-frontend:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox-binsh@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-frontend:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/ssl_client@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-build:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-build:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox-binsh@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-build:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/ssl_client@1.38.0-r13"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-proxy:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox@1.37.0-r35"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-proxy:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/busybox-binsh@1.37.0-r35"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:forma-proxy:foundation",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/ssl_client@1.37.0-r35"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "No BusyBox httpd or CGI in the audited topology."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-159452",
+        "name": "CVE-2026-159452"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libsqlite3-0@3.40.1-2%2Bdeb12u2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-19499",
+        "name": "CVE-2026-19499"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-bin@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-l10n@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc6@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/locales@2.36-9%2Bdeb12u15"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "status_notes": "Debian and upstream ranges differ."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-41992",
+        "name": "CVE-2026-41992"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/gzip@1.12-1"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-5435",
+        "name": "CVE-2026-5435"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-bin@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-l10n@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc6@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/locales@2.36-9%2Bdeb12u15"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-54369",
+        "name": "CVE-2026-54369"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libacl1@2.3.1-3"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-54370",
+        "name": "CVE-2026-54370"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libacl1@2.3.1-3"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-5450",
+        "name": "CVE-2026-5450"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-bin@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-l10n@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc6@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/locales@2.36-9%2Bdeb12u15"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-5928",
+        "name": "CVE-2026-5928"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-bin@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-l10n@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc6@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/locales@2.36-9%2Bdeb12u15"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-6653",
+        "name": "CVE-2026-6653"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libxml2@2.9.14%2Bdfsg-1.3~deb12u6"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-74860",
+        "name": "CVE-2026-74860"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libxml2@2.9.14%2Bdfsg-1.3~deb12u6"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Python libxml2 bindings absent from PostgreSQL image."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-82560",
+        "name": "CVE-2026-82560"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libperl5.36@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl-base@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl-modules-5.36@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-84243",
+        "name": "CVE-2026-84243"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-bin@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc-l10n@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libc6@2.36-9%2Bdeb12u15"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/locales@2.36-9%2Bdeb12u15"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-84786",
+        "name": "CVE-2026-84786"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libssl3@3.0.22-1~deb12u2"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl@3.0.22-1~deb12u2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-86138",
+        "name": "CVE-2026-86138"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libxml2@2.9.14%2Bdfsg-1.3~deb12u6"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-86140",
+        "name": "CVE-2026-86140"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libxml2@2.9.14%2Bdfsg-1.3~deb12u6"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-86142",
+        "name": "CVE-2026-86142"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libxml2@2.9.14%2Bdfsg-1.3~deb12u6"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-86143",
+        "name": "CVE-2026-86143"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libxml2@2.9.14%2Bdfsg-1.3~deb12u6"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-86144",
+        "name": "CVE-2026-86144"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libxml2@2.9.14%2Bdfsg-1.3~deb12u6"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-9538",
+        "name": "CVE-2026-9538"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libperl5.36@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl-base@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl-modules-5.36@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/perl@5.36.0-7%2Bdeb12u4"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    },
+    {
+      "vulnerability": {
+        "@id": "https://www.cve.org/CVERecord?id=CVE-2026-95619",
+        "name": "CVE-2026-95619"
+      },
+      "products": [
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/gcc-12-base@12.2.0-14%2Bdeb12u1"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libgcc-s1@12.2.0-14%2Bdeb12u1"
+            }
+          ]
+        },
+        {
+          "@id": "urn:forma:image:db",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/libstdc++6@12.2.0-14%2Bdeb12u1"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Restrict to isolated synthetic development. See docs/SECURITY.md and docs/F0G1.md. Block deployment."
+    }
+  ]
+}

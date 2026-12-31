@@ -1,0 +1,24 @@
+name: forma-test
+x-test: &test
+  build: {target: test}
+  environment:
+    FORMA_ENV: test
+    FORMA_PROBE_SECONDS: ${FORMA_TEST_PROBE_SECONDS:-5}
+    FORMA_DB_NAME: forma_test
+    DJANGO_SECRET_KEY: "synthetic-test-only"
+    FORMA_DB_PASSWORD: app-test-only
+    SENTRY_DSN: ""
+
+services:
+  db:
+    environment:
+      POSTGRES_DB: forma_test
+      POSTGRES_USER: forma_test
+      POSTGRES_PASSWORD: test-only-disposable
+  backend: *test
+  worker: *test
+  beat: *test
+  frontend:
+    build: {target: build}
+    command: [node, --run, test]
+    healthcheck: {disable: true}

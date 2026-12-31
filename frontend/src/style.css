@@ -1,0 +1,167 @@
+@import "tailwindcss" source(none);
+@source "./**/*.{ts,tsx}";
+@source "../index.html";
+:root {
+  --bg: #f4f2ee;
+  --card: #fff;
+  --ink: #17181c;
+  --mut: #5f6168;
+  --line: #dcd9d2;
+  --acc: #c2410c;
+  --nav: #17181c;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101114;
+    --card: #1b1c21;
+    --ink: #f1efe9;
+    --mut: #a4a6ae;
+    --line: #33353c;
+    --acc: #ea6a2a;
+    --nav: #0a0a0c;
+    color-scheme: dark;
+  }
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.45 "Hanken Grotesk Variable",
+    system-ui,
+    sans-serif;
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+}
+h1,
+h2,
+.logo {
+  font-weight: 700;
+}
+h1 {
+  font-size: 28px;
+  margin-bottom: 2px;
+}
+h2 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.logo {
+  letter-spacing: 0.3em;
+}
+.login {
+  display: grid;
+  min-height: 100dvh;
+}
+.intro,
+.access {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.intro,
+.nav {
+  background: var(--nav);
+  color: #f1efe9;
+}
+.intro {
+  padding: 24px;
+}
+.intro p {
+  margin: 1em 0;
+}
+.access {
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+@media (min-width: 701px) {
+  .login {
+    grid-template-columns: 1fr 1fr;
+  }
+  .intro {
+    padding: 40px;
+  }
+  .intro h1 {
+    font-size: 40px;
+  }
+}
+.btn {
+  display: block;
+  text-align: center;
+  border: 1px solid var(--ink);
+  border-radius: 9px;
+  padding: 8px 14px;
+}
+button,
+.btn {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.nav :focus-visible {
+  outline-color: white;
+}
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  font-size: 13px;
+}
+.nav .logo {
+  font-size: 15px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f97316;
+  color: #17181c;
+  font-weight: 600;
+  width: 34px;
+  height: 34px;
+}
+.workspace {
+  max-width: 1000px;
+  margin: auto;
+  padding: 22px 16px 60px;
+}
+.card,
+dialog {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin-block: 12px;
+}
+dialog {
+  margin: auto;
+}
+dialog::backdrop {
+  background: #0008;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  margin: 14px 0;
+}
+.tabs a {
+  padding: 10px 12px;
+  white-space: nowrap;
+  color: var(--mut);
+  border-bottom: 3px solid transparent;
+  outline-offset: -3px;
+}
+.tabs [aria-current="page"] {
+  font-weight: 600;
+  color: var(--ink);
+  border-color: var(--acc);
+}
